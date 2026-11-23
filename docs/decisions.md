@@ -2,6 +2,13 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Anteckningar per dator, datorlistan som lista
+- **Område:** Klient / integritet
+- **Beslut:** Datorerna visas som en lista (namn, senast aktiv, ID, åtkomst), utan runda ikoner. Offline-datorer visas nedtonade. Varje dator kan ha en anteckning, som redigeras i fältet under knapparna och visas i listan efter "senast aktiv". Anteckningar sparas **bara lokalt i klienten**, krypterade med klientnyckelns lösenord, och skickas aldrig till reläet.
+- **Varför:** Robins önskan. Anteckningar om familjens datorer är privata och ska inte finnas på det publika reläet.
+- **Notera:** Skriv aldrig lösenord i anteckningar. Fältets exempeltext visar vad som passar.
+- **Nivå:** TEST
+
 ## 2026-11-23 – Glow överallt
 - **Område:** GUI
 - **Beslut:** Även klientens huvudfönster använder Glow. Hela produkten (klient, session och host) har samma utseende: violett glas, rundade kort, orange glödande primärknappar och turkos för online/OK. Blackout används inte längre i VoidDesk. Mockupens sida "VoidDesk (Glow)" är referensen.
