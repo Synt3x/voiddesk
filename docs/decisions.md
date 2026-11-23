@@ -2,6 +2,34 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – "Vibe-coded" står i README
+- **Område:** Dokumentation / öppenhet
+- **Beslut:** README har högst upp ett synligt avsnitt på engelska: koden är till stor del skriven av AI (Claude) under Robins ledning och granskning. Det är ett privat projekt för familj och vänner och inte granskad programvara, så man använder det på egen risk. Avsnittet hänvisar till security.md och SECURITY.md (privat rapportering av säkerhetsproblem).
+- **Öppet:** vilken licens (LICENSE).
+- **Nivå:** TEST
+
+## 2026-11-23 – Ett publikt repo (ersätter "privat kod + publikt release-repo")
+- **Område:** Drift / säkerhet
+- **Beslut:**
+  - Koden och GitHub Releases (`VoidDesk-Host-Setup.exe`, `client.exe`, `relay.exe`, `manifest.json`) ligger i samma **publika** repo. Hostar uppdaterar sig därifrån utan token, och rotsignatur + sha256 kontrolleras som förut.
+  - Relä-imagen är publik på ghcr, så servern hämtar den utan `docker login`.
+  - Hålls utanför repot: rotnyckeln och admin-filer, `.env` och secrets. Reläets IP/värdnamn och fingeravtryck sätts in vid bygget från Actions-variabler och -secrets. CI kör secret scanning.
+  - Rekommendation (Robins val): stäng av eller begränsa issues och PR från utomstående.
+- **Ersätter:** det privata repot med ett separat publikt release-repo, och PAT-inloggningen mot ghcr.
+- **Nivå:** TEST
+
+## 2026-11-23 – Installation och ihopparning av nya hostar
+- **Område:** Host / klient / säkerhet
+- **Beslut:**
+  1. Installern är en fil, `VoidDesk-Host-Setup.exe`, byggd med Tauri/NSIS i CI. Ingen MSI. Den är osignerad tills vidare. Tyst installation är bra att ha.
+  2. Installern avslutas med Host ID, en kod på 6 siffror och kryssrutan "Let Robin connect without asking" (av som standard).
+  3. Nya hostar godkänns från **klienten**. Kortet "New computer … wants to join" i My computers syns bara för Admin. Robin skriver in koden och klickar Accept. Det godkänner hosten på reläet, och hosten lägger till klienten som **Direct** om kryssrutan var ikryssad, annars som **Approve login**.
+  4. Reject tar bort den väntande hosten, med Undo i 10 s. Relay log visar fortfarande händelsen men behövs inte.
+  5. Mockup2 ändras inte. Kortet och installerns skärmar beskrivs i architecture.md.
+- **Invändning (Claude, inbyggd i beslutet):** koden **skrivs in** i stället för att bara jämföras. En kod som räknas fram ur en nyckel och jämförs med ögonen kan ett övertaget relä förfalska på några sekunder genom att prova nyckel efter nyckel. Därför är koden ett engångslösenord i en SPAKE2-kontroll direkt med hosten: en gissning per försök och ny kod efter 3 fel. Samma gäller när nya klienter godkänns. För Robin blir det samma antal klick, han skriver bara in koden han får per telefon.
+- **Ersätter:** "kodjämförelse" i tidigare poster och godkännandet av hostar i Relay log.
+- **Nivå:** TEST
+
 ## 2026-11-23 – Product check: proto
 - **Område:** Protokoll / säkerhet
 - **Beslut:**

@@ -42,7 +42,7 @@ Både klient och host ansluter **utåt** till reläet på dess IP/värdnamn och 
 - `init-operator-ca` – skapa operatörs-CA:n, signerad av roten.
 - `sign-release` – signera en host-release med roten och ladda upp den till reläet.
 - `relay-config` – signera nya reläadresser/relä-identitet med roten.
-- Klienter, hostar och spärrlistor signeras av operatörs-CA:n direkt i klienten (Relay log → Accept, med kodjämförelse).
+- Klienter, hostar och spärrlistor signeras av operatörs-CA:n direkt i klienten, efter att Robin skrivit in en 6-siffrig kod (SPAKE2, se security.md).
 
 ## Nycklar och förtroende
 
@@ -67,7 +67,7 @@ Hosten håller en lista över klienter (identifierade av sin nyckel) med status:
 
 Varje klient har ett eget **klient-ID**. Hosten hanterar klienter så här:
 - **Home**: ID (på en rad, kopiera) och engångslösenord (kopiera, förnya). Under dem "Unattended access: N keys ›", som fälls ut till listan över tillagda klienter: enhetsnamn, fingeravtryck, läge (Direct / Approve login / Blocked) och ta bort. Ingen global "Ask before control", och ingen historiklista.
-- **Lägga till**: med klient-ID + kodjämförelse (inte genom att klistra in ett fingeravtryck), eller via klientens "Ask to be added".
+- **Lägga till**: med klient-ID + inskriven kod (inte genom att klistra in ett fingeravtryck), via klientens "Ask to be added", eller vid installationen (se nedan).
 - **Ta bort**: gäller direkt, avslutar en pågående session från den klienten och visar Undo i 10 s. Ingen bekräftelse.
 
 En klient kan skicka **Ask to be added** när ingen session pågår. Användaren väljer Add (med Approve login eller Direct), Not now eller Block.
@@ -86,6 +86,25 @@ Gäller alltid:
 - Fjärrterminal (PowerShell) är av tills admin slår på den.
 
 Se även [security.md](security.md).
+
+## Installation och ihopparning av en ny host
+
+**Installern** är en fil, `VoidDesk-Host-Setup.exe`, byggd med Tauri/NSIS i CI. Den är osignerad tills vidare, så SmartScreen visar "Unknown publisher". Tyst installation (`/S`) är bra att ha. Installern körs som administratör och:
+1. installerar tjänsten och agenten, och registrerar hosten på reläet (reläadress och fingeravtryck är inbakade vid bygget);
+2. visar sist en skärm med **Host ID** och en **kod på 6 siffror**, plus kryssrutan *"Let Robin connect without asking"* (namnet är inbakat vid bygget). Kryssrutan är av som standard.
+
+**Robins klient** (bara Admin-roll) visar ett kort överst i My computers:
+*"New computer MAMMA-LAPTOP wants to join · [kod: ___ ___] · Accept / Reject"*.
+Robin får koden per telefon, skriver in den och klickar Accept. Ett klick gör allt:
+1. klienten startar en parningssession (`SessionKind::Pairing`) och kör SPAKE2 med koden mot hosten;
+2. lyckas den signeras hostens nyckel och skickas `AcceptHost` till reläet, och hosten syns i listan;
+3. hosten lägger till Robins klient med läget **Direct** om kryssrutan var ikryssad, annars **Approve login** (användaren klickar Allow varje gång, men inget lösenord behövs). Skälet till Approve login: Robin har bevisligen parat datorn själv, men användaren behåller kontrollen över varje session.
+
+Fel kod: kortet visar "Wrong code, N tries left". Efter 3 fel visar hosten en ny kod.
+**Reject** tar bort den väntande hosten. Undo visas i 10 s, och `RejectHost` skickas först när tiden gått ut.
+Den väntande hosten syns också i Relay log, men där behöver man inte göra något.
+
+Mockup2 visar ännu inte kortet eller installerns skärmar.
 
 ## Kryptering
 

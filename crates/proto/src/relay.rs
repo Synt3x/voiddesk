@@ -101,6 +101,9 @@ pub enum SessionKind {
     Control,
     ViewOnly,
     Terminal,
+    /// Pairing a newly installed host: SPAKE2 with the 6-digit code Robin
+    /// types in, then [`crate::session::SessionMsg::PairResult`].
+    Pairing,
 }
 
 /// Random per-session identifier chosen by the relay.
@@ -180,9 +183,13 @@ pub enum ClientToRelay {
     AddRequest { host: HostId },
     /// Admin: accept a new client (cert signed locally by the operator CA).
     AcceptClient { cert: ClientCert },
-    /// Admin: accept a pending host after comparing its code. The signature
-    /// covers [`crate::sign::host_key_approval_bytes`].
+    /// Admin: accept a pending host after a successful pairing session (the
+    /// typed code proved the host key). The signature covers
+    /// [`crate::sign::host_key_approval_bytes`].
     AcceptHost { host: HostId, host_key_signature: Signature },
+    /// Admin: remove a pending host. The client sends it only after its
+    /// 10-second Undo window has passed.
+    RejectHost { host: HostId },
     /// Admin only.
     Block(BlockTarget),
     /// Admin only.
@@ -202,6 +209,7 @@ impl ClientToRelay {
             self,
             Self::AcceptClient { .. }
                 | Self::AcceptHost { .. }
+                | Self::RejectHost { .. }
                 | Self::Block(_)
                 | Self::Unblock(_)
                 | Self::PublishRevocations(_)
@@ -308,6 +316,7 @@ mod tests {
         assert!(ClientToRelay::Block(BlockTarget::Ip("198.51.100.23".into())).requires_admin());
         assert!(ClientToRelay::AcceptClient { cert: cert(Role::Helper) }.requires_admin());
         assert!(ClientToRelay::FetchLog { after: 0 }.requires_admin());
+        assert!(ClientToRelay::RejectHost { host: HostId::new(482_193_077).expect("id") }.requires_admin());
         assert!(!ClientToRelay::ListHosts.requires_admin());
         assert!(!ClientToRelay::Connect { host: HostId::new(482_193_077).expect("id"), kind: SessionKind::Control }.requires_admin());
         assert!(!ClientToRelay::AddRequest { host: HostId::new(482_193_077).expect("id") }.requires_admin());

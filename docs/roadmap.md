@@ -5,7 +5,9 @@
 Grund:
 - [x] `proto`: meddelanden, ramning, ID:n, signaturprefix, roller, fryst `ServerHello`
 - [ ] Relä i Docker: registrering, närvaro, operatörsinloggning (nyckel + TOTP), vidarebefordran
-- [ ] CI: `cargo fmt --check`, `clippy`, `test`, `cargo audit`/`deny` på varje push
+- [ ] CI: `cargo fmt --check`, `clippy`, `test`, `cargo audit`/`deny` och secret scanning (gitleaks) på varje push
+- [ ] Release-CI på taggar: `VoidDesk-Host-Setup.exe` (Tauri/NSIS), `client.exe`, `relay.exe`, publik relä-image på ghcr, utkast till release (manifest signeras lokalt)
+- [ ] Ihopparning av ny host: kod i installern, kort i klienten, SPAKE2, kryssruta för Direct
 - [ ] Host som tjänst + agent, autostart som går att stänga av (admin)
 - [ ] Klient: adressbok, grupper, online/offline, senast online, senast aktiv
 - [ ] Skärmbild, mus, tangentbord, end-to-end-kryptering
@@ -39,6 +41,7 @@ Valda tillägg:
 ## Öppna frågor
 
 - **Transport**: QUIC med WebSocket-reserv (rekommenderat för realtid) eller bara WebSocket i första versionen.
+- **Licens**: vilken licens ska det publika repot ha? (Robins val.)
 - **Kodsignering** (Authenticode): rekommenderas längre fram så att SmartScreen slutar varna. Installern kommer från GitHub (beslutat).
 - **GitHub-repo**: namn, ägare (för `ghcr.io/<owner>/voiddesk-relay`) och om det ska vara publikt (releaser måste kunna laddas ner utan inloggning). Behövs när CI sätts upp.
 - **Server** för reläet: vilken maskin och IP? (port 51981 bestämd)

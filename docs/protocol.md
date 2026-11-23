@@ -48,7 +48,8 @@ Signaturer är alltid exakt 64 byte (Ed25519).
 | `AcceptHost` | klient → relä | godkänn en väntande host så att den syns i adressboken |
 | `AddRequest` | klient → relä → host | "Ask to be added": klient-ID, nyckel, enhetsnamn. Hosten avvisar den om en session pågår. |
 | `RevocationList` | relä → host | spärrade klientnycklar, löpnummer, giltig till (7 dagar), signerat av operatörs-CA:n |
-| `Enroll` / `AcceptHost` | — | kräver att Robin anger/jämför en säkerhetskod (se security.md) |
+| `Enroll` / `AcceptHost` | — | kräver att Robin skriver in en 6-siffrig kod, kontrollerad med SPAKE2 (se security.md) |
+| `RejectHost` | klient → relä | admin: ta bort en väntande host (skickas efter 10 s Undo) |
 
 ## Klient ↔ host (inuti Noise, reläet ser bara krypterade ramar)
 
@@ -57,6 +58,7 @@ Kanaler (multiplexade): `control`, `video`, `audio`, `input`, `clipboard`, `file
 | Meddelande | Kanal | Innehåll |
 |---|---|---|
 | `Auth` | control | PAKE-meddelanden (när klienten inte är betrodd) |
+| `Pair` / `PairResult` / `PairFailed` | control | parning av ny host: SPAKE2 med koden från installern, sedan läge (Direct / Approve login) eller antal försök kvar |
 | `Approval` | control | väntar / godkänd med behörigheter (skärm alltid, mus+tangentbord, filer, systemljud) / nekad / timeout (30 s) |
 | `StreamConfig` | control | optimize (auto/speed/balanced/quality), fps (15/30/60/auto), max bitrate, vald skärm, ljud på/av |
 | `VideoFrame` | video | codec, nyckelbild ja/nej, skärm, tid, `frag`/`frags` (bilder större än 4 MB delas upp), data |

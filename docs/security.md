@@ -44,11 +44,12 @@ Reläet är den enda publika delen och därför det mest utsatta. Grundtanken ä
 Om Robins dator komprometteras kan angriparen alltså skapa klienter (som ändå möter lösenord + OK på okända hostar), men **inte** skicka ut uppdateringar. Operatörs-CA:n kan bytas ut med rotnyckeln.
 
 ### Första kontakt (enroll och nya hostar)
-- **Ny klient**: visar en säkerhetskod på 6 tecken. När Robin klickar Accept i Relay log måste han skriva in koden från den nya klienten. Ett relä som hittar på en förfrågan kan alltså inte få sin nyckel signerad med ett klick. `Enroll` begränsas per IP.
-- **Ny host**: visar en kod på sin Home-flik. Robin jämför koden när han godkänner hosten. Då signeras hostens nyckel av operatörs-CA:n, och klienten litar bara på signerade hostnycklar. Reläet kan alltså inte skjuta in en falsk host.
+Koden **skrivs in**, den jämförs inte bara med ögonen. En kod som räknas fram ur en nyckel och bara jämförs kan förfalskas: ett övertaget relä provar nya nycklar tills koden stämmer, och för 6 siffror tar det sekunder. I stället är koden ett engångslösenord i en SPAKE2-kontroll direkt mellan de två parterna (genom Noise via reläet). Den som inte kan koden får exakt en gissning per försök (1 på 1 000 000), och efter 3 fel visas en ny kod.
+- **Ny klient**: visar en kod på 6 siffror. Robin skriver in den i sin klient (Relay log → Accept). Först när SPAKE2-kontrollen mellan de två klienterna lyckats signeras den nya klientens nyckel. `Enroll` begränsas per IP.
+- **Ny host**: installern visar Host ID och en kod på 6 siffror. Robin får kortet "New computer … wants to join" i sin klient, skriver in koden som han får per telefon och klickar Accept. Först när SPAKE2-kontrollen med hosten lyckats signeras hostens nyckel av operatörs-CA:n. Klienten litar bara på signerade hostnycklar, så reläet kan inte skjuta in en falsk host.
 
 ### Hostar
-- En ny host som registrerar sig hamnar som **väntande** i Relay log. Robin godkänner den med kodjämförelse (se ovan). Hosten visar "Waiting for approval" och registrerar om sig själv om den har tagits bort efter 24 h.
+- En ny host som registrerar sig hamnar som **väntande** i Relay log. Robin godkänner den med koden (se ovan). Hosten visar "Waiting for approval" och registrerar om sig själv om den har tagits bort efter 24 h.
 - Max antal nya registreringar per IP och timme.
 - En host kan bara prata med reläet om sig själv. Den kan inte lista eller nå andra hostar.
 
@@ -103,6 +104,12 @@ Se [deploy/docker-compose.yml](../deploy/docker-compose.yml):
   - "Ingen session pågår" kontrolleras igen när Add klickas.
   - Add föreslår Approve login, aldrig Direct.
 - **Ärligt**: på hemdatorer är huvudkontot oftast administratör. Admin-kravet skyddar då mot misstag och mot andra konton på datorn, inte mot den som sitter vid datorn.
+
+## Publikt repo
+- Koden och releaserna ligger i **ett publikt GitHub-repo**. Inget hemligt får finnas där: rotnyckeln, operatörs-CA:n, admin-filer, `.env` och `deploy/secrets/` checkas aldrig in.
+- Reläets IP/värdnamn och relä-fingeravtryck hårdkodas inte. De sätts in vid bygget från Actions-variabler och -secrets.
+- CI kör secret scanning (t.ex. gitleaks) på varje push. GitHubs egen secret scanning och push protection ska vara påslagna.
+- Säkerhetsproblem rapporteras privat via GitHubs "private vulnerability reporting" (se SECURITY.md).
 
 ## Installation och uppdateringar via GitHub
 - Installer och uppdateringar publiceras **bara på GitHub Releases**. Reläet säger bara "version X finns". Ett övertaget relä kan alltså inte dela ut en falsk installer.

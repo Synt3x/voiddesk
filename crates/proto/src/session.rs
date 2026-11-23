@@ -172,11 +172,26 @@ pub enum DisconnectReason {
     Error,
 }
 
+/// How the host added the client after a successful pairing.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PairedMode {
+    /// The local admin ticked "Let … connect without asking" during setup.
+    Direct,
+    /// Not ticked: the user still clicks Allow for every session.
+    ApproveLogin,
+}
+
 /// Every message on the client <-> host channel.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SessionMsg {
-    /// SPAKE2 messages, only for clients the host has not added.
+    /// SPAKE2 messages with the one-time password, only for clients the host has not added.
     Auth(Vec<u8>),
+    /// SPAKE2 messages with the 6-digit pairing code from the installer.
+    Pair(Vec<u8>),
+    /// Sent by the host after the pairing code matched.
+    PairResult(PairedMode),
+    /// Sent by the host after a wrong code. After 3 failures it shows a new code.
+    PairFailed { attempts_left: u8 },
     Approval(Approval),
     StreamConfig(StreamConfig),
     Monitors(Vec<MonitorInfo>),
@@ -219,6 +234,8 @@ mod tests {
             }),
             SessionMsg::Input(Input::Key { scancode: 0x1E, extended: false, down: true }),
             SessionMsg::Disconnect(DisconnectReason::KeyRemoved),
+            SessionMsg::PairResult(PairedMode::Direct),
+            SessionMsg::PairFailed { attempts_left: 2 },
         ];
         for m in msgs {
             let bytes = postcard::to_allocvec(&m).expect("encode");

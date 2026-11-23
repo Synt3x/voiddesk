@@ -2,13 +2,15 @@
 
 Egen fjärrstyrning för Windows-datorer, skriven i Rust.
 
+> **Vibe-coded.** VoidDesk is written largely by AI (Claude) under Robin's direction and review. It is a personal project for family and friends, not audited software. Use it at your own risk. See [docs/security.md](docs/security.md) for the threat model, and please report security issues privately (see [SECURITY.md](SECURITY.md)).
+
 - **Relä** – den enda publika delen. Körs i Docker. Håller koll på vilka hostar som är online, kopplar ihop klient och host, och meddelar när en ny host-version finns på GitHub Releases.
 - **Host** – körs på användarens Windows-dator som en tjänst. Startar med datorn, visar notis när någon är ansluten och frågar om lov enligt valt läge.
 - **Klient** – operatörsprogrammet på din egen dator. Adressbok med online-status, fjärrstyrning, filer, terminal.
 
 All trafik mellan klient och host är **end-to-end-krypterad**. Reläet ser aldrig skärmbild, tangenttryck eller lösenord.
 
-> Status: **under bygge**. Klart: `crates/proto` (meddelandetyper och ramning). Nästa: reläet. Se [docs/roadmap.md](docs/roadmap.md).
+> Status: **under bygge**. Klart: `crates/proto` (meddelandetyper, ramning, signaturer, parning). Nästa: reläet. Se [docs/roadmap.md](docs/roadmap.md).
 
 ## Dokumentation
 
