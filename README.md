@@ -33,6 +33,10 @@ cargo test --workspace             # bygg och testa allt
 docker compose -f deploy/docker-compose.yml up -d   # kör reläet
 ```
 
+## Licens
+
+GPL-3.0 (bara version 3), se [LICENSE](LICENSE).
+
 ## Språk
 
 Gränssnittet är på **engelska** och följer designen i mockup2/. Dokumentationen är på svenska.

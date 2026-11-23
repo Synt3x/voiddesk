@@ -41,9 +41,8 @@ Valda tillägg:
 ## Öppna frågor
 
 - **Transport**: QUIC med WebSocket-reserv (rekommenderat för realtid) eller bara WebSocket i första versionen.
-- **Licens**: vilken licens ska det publika repot ha? (Robins val.)
 - **Kodsignering** (Authenticode): rekommenderas längre fram så att SmartScreen slutar varna. Installern kommer från GitHub (beslutat).
-- **GitHub-repo**: namn, ägare (för `ghcr.io/<owner>/voiddesk-relay`) och om det ska vara publikt (releaser måste kunna laddas ner utan inloggning). Behövs när CI sätts upp.
+- **GitHub-användarnamn**: repot heter `voiddesk` på Robins personliga konto, men inloggningsnamnet saknas (ersätter `OWNER` i `Cargo.toml` och `<owner>` i docs). Repot skapas och pushas först när Robin sagt ja.
 - **Server** för reläet: vilken maskin och IP? (port 51981 bestämd)
 - **Installation**: MSI eller egen exe-installer? Ska relä-adressen och rotnyckelns publika del bakas in vid bygget?
 

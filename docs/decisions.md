@@ -2,6 +2,15 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Licens GPL-3.0 och repo-namn
+- **Område:** Juridik / drift
+- **Beslut:**
+  - Licensen är GPL-3.0 (`LICENSE`, `license = "GPL-3.0-only"` i workspace). Claude valde "only" i stället för "or-later": det ger inga automatiska rättigheter under framtida GPL-versioner. Robin kan byta till "or-later" om han vill.
+  - Repot heter `voiddesk` och ligger på Robins personliga GitHub-konto: `github.com/<login>/voiddesk` och `ghcr.io/<login>/voiddesk-relay`. Det är publikt (se "Ett publikt repo").
+  - Repot skapas och pushas inte förrän Robin uttryckligen sagt ja.
+- **Öppet:** Robins GitHub-användarnamn (`gh` är inte installerat här).
+- **Nivå:** TEST
+
 ## 2026-11-23 – "Vibe-coded" står i README
 - **Område:** Dokumentation / öppenhet
 - **Beslut:** README har högst upp ett synligt avsnitt på engelska: koden är till stor del skriven av AI (Claude) under Robins ledning och granskning. Det är ett privat projekt för familj och vänner och inte granskad programvara, så man använder det på egen risk. Avsnittet hänvisar till security.md och SECURITY.md (privat rapportering av säkerhetsproblem).
