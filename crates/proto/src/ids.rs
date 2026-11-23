@@ -67,6 +67,10 @@ pub struct Fingerprint(pub [u8; 32]);
 
 impl Fingerprint {
     /// Short form shown in lists: first 4 bytes, `3F9A 21C0`.
+    ///
+    /// **Display only.** 32 bits is far too few to verify identity. Trust
+    /// decisions always use the full fingerprint or the 6-character code
+    /// comparison (docs/security.md).
     pub fn short(&self) -> String {
         let b = &self.0;
         format!("{:02X}{:02X} {:02X}{:02X}", b[0], b[1], b[2], b[3])

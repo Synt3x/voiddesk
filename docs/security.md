@@ -22,6 +22,12 @@ Reläet är den enda publika delen och därför det mest utsatta. Grundtanken ä
 - Binärt protokoll. Före inloggning accepteras bara handskakning och `OperatorLogin` / `HostHello` / `Enroll`. Allt annat stänger anslutningen.
 - Max ramstorlek före inloggning: 4 KB. Handskakning måste vara klar inom 5 s.
 
+### Roller
+- `ClientCert` har en roll som ingår i signaturen: **Admin** (Robin) eller **Helper**. Bara Admin får godkänna eller spärra klienter och hostar, publicera spärrlistor och läsa Relay log. Reläet kontrollerar rollen på varje meddelande, och klienten döljer dessa knappar för Helper.
+
+### Gamla hostar får aldrig fastna
+- Även när reläet nekar en host (t.ex. för gammal protokollversion) skickar det senaste host-versionen, både i `ServerHello` och i `Refused`. Hosten uppdaterar sig då från GitHub. `ServerHello`-fälten `proto_version` och `latest_host_version` är frysta för alltid.
+
 ### Inloggning och brute force
 - Operatör: klientcertifikat signerat av rotnyckeln + signatur över en slumpad utmaning + TOTP. Utmaningar används en gång (skydd mot replay).
 - Misslyckade inloggningar: exponentiell väntetid per IP och per klientnyckel. Efter 10 misslyckade på en timme blockeras IP:n automatiskt i 24 h och syns i Relay log.

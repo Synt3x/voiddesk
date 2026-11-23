@@ -14,7 +14,7 @@ Både klient och host ansluter **utåt** till reläet på dess IP/värdnamn och 
 - **Historik**: loggar nya klienter som vill ha åtkomst, misslyckade inloggningar, sessioner, online/offline och uppdateringar. Visas i klientens flik Relay log med **Accept** (signera klienten med rotnyckeln lokalt hos Robin och ladda upp certifikatet) och **Block** (spärra klientnyckel eller IP).
 - Ansvar:
   - Registrera hostar (host-ID ↔ hostens publika nyckel).
-  - Närvaro: online/offline, `last_seen`, grov `last_active` (om användaren tillåter).
+  - Närvaro: online/offline, `last_seen`, `last_active` avrundad på hosten (om användaren tillåter).
   - Autentisera operatörer (klientcertifikat signerat av rotnyckeln + TOTP).
   - Koppla ihop klient och host och vidarebefordra krypterade ramar. Reläet kan inte läsa innehållet.
   - Meddela hostar (och klienten) när en ny host-version finns på **GitHub Releases**. Reläet lagrar och delar aldrig ut installationsfiler.

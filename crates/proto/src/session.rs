@@ -92,6 +92,11 @@ pub struct VideoFrame {
     pub keyframe: bool,
     pub monitor: u8,
     pub timestamp_us: u64,
+    /// Fragment index (0-based) when one encoded frame is larger than
+    /// [`crate::frame::MAX_FRAME`] and is split. Unsplit frames: `frag = 0, frags = 1`.
+    pub frag: u16,
+    /// Total number of fragments for this `timestamp_us`.
+    pub frags: u16,
     pub data: Vec<u8>,
 }
 
@@ -208,6 +213,8 @@ mod tests {
                 keyframe: true,
                 monitor: 0,
                 timestamp_us: 42,
+                frag: 0,
+                frags: 1,
                 data: vec![0, 0, 0, 1, 0x67],
             }),
             SessionMsg::Input(Input::Key { scancode: 0x1E, extended: false, down: true }),

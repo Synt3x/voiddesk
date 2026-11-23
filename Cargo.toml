@@ -12,6 +12,7 @@ publish = false
 serde = { version = "1", features = ["derive"] }
 postcard = { version = "1", features = ["use-std"] }
 thiserror = "2"
+serde-big-array = "0.5"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

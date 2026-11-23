@@ -3,7 +3,9 @@
 ## MVP (version 1)
 
 Grund:
+- [x] `proto`: meddelanden, ramning, ID:n, signaturprefix, roller, fryst `ServerHello`
 - [ ] Relä i Docker: registrering, närvaro, operatörsinloggning (nyckel + TOTP), vidarebefordran
+- [ ] CI: `cargo fmt --check`, `clippy`, `test`, `cargo audit`/`deny` på varje push
 - [ ] Host som tjänst + agent, autostart som går att stänga av (admin)
 - [ ] Klient: adressbok, grupper, online/offline, senast online, senast aktiv
 - [ ] Skärmbild, mus, tangentbord, end-to-end-kryptering

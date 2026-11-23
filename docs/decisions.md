@@ -2,6 +2,22 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Product check: proto
+- **Område:** Protokoll / säkerhet
+- **Beslut:**
+  1. **Blockerande, åtgärdat.** Reläet skickar alltid senaste host-versionen, i `ServerHello { proto_version, latest_host_version, challenge }` och i `RelayToHost::Refused { code, latest_host_version }`. En nekad eller för gammal host uppdaterar sig då från GitHub i stället för att fastna. De två första fälten i `ServerHello` är frysta för alltid, och ett test vaktar det.
+  2. **Blockerande, åtgärdat.** `ClientCert` har `role: Admin | Helper`, som ingår i signaturen. Reläet nekar adminmeddelanden från Helper (`Forbidden`, via `ClientToRelay::requires_admin`). Klientens UI döljer Relay log-åtgärder för Helper.
+  3. "Senast aktiv" är avrundad tid i stället för grova intervall: `LastActive { Now, MinutesAgo, Hidden }`. Hosten avrundar (1, 2, 5, 10, 15, 30 min, sedan hela timmar, sedan hela dagar) så exakta tider aldrig lämnar datorn. Klienten visar "Active 2 min ago", "3 h ago" eller "yesterday".
+  4. Exakt vad varje signatur täcker är definierat i `sign.rs`, med ett eget prefix per typ (klientcert, hostgodkännande, utmaning, spärrlista, relay-config, release-manifest).
+  5. `VideoFrame` har `frag`/`frags` för bilder större än 4 MB.
+  6. `FrameDecoder` dokumenterar att anroparen läser i bitar som inte är större än gränsen.
+  7. `Signature` är alltid `[u8; 64]`.
+  8. `Fingerprint::short()` är bara för visning. Verifiering sker alltid med fullt fingeravtryck eller kodjämförelse.
+  9. CI ska köra `cargo fmt --check` (rustfmt finns inte på Robins dator).
+- **Varför:** Product check av `crates/proto` med Robin.
+- **Ersätter:** de grova aktivitetsintervallen i "Senast online och senast aktiv".
+- **Nivå:** TEST
+
 ## 2026-11-23 – Bygget: ett repo, Tauri, release-artefakter
 - **Område:** Arkitektur / drift
 - **Beslut:**

@@ -9,8 +9,8 @@ use serde::de::DeserializeOwned;
 /// Largest frame accepted before a connection is authenticated (security.md).
 pub const MAX_FRAME_PRE_AUTH: usize = 4 * 1024;
 
-/// Largest frame accepted after authentication. Video keyframes are split by
-/// the sender if they would exceed this.
+/// Largest frame accepted after authentication. Larger encoded video frames
+/// are split into fragments (see `session::VideoFrame::frag`).
 pub const MAX_FRAME: usize = 4 * 1024 * 1024;
 
 const HEADER: usize = 4;
@@ -38,6 +38,11 @@ pub fn encode<T: Serialize>(msg: &T, max: usize) -> Result<Vec<u8>, FrameError> 
 
 /// Incremental decoder for a byte stream. Feed it with [`push`](Self::push),
 /// then call [`next_frame`](Self::next_frame) until it returns `Ok(None)`.
+///
+/// **Caller contract:** read from the socket in chunks no larger than the
+/// current limit (e.g. a `[u8; MAX_FRAME_PRE_AUTH]` buffer before login) and
+/// drain all complete frames after every `push`. Then `push` never fails for
+/// a well-behaved peer.
 ///
 /// Any error means the peer misbehaved; close the connection.
 #[derive(Debug)]

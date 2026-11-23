@@ -5,14 +5,20 @@
 //!   end-to-end Noise session, so the relay only ever sees ciphertext.
 //! - [`frame`]: length-prefixed framing with hard size limits.
 //! - [`ids`]: host/client IDs and key fingerprints as shown in the UI.
+//! - [`sign`]: the exact bytes each signature covers (domain-separated).
 //!
-//! Serialization is `postcard`. Every connection starts with a version check
-//! ([`PROTO_VERSION`]); peers with a different version are refused.
+//! Serialization is `postcard`. Every connection starts with
+//! [`relay::ServerHello`], whose leading fields are frozen forever so that
+//! even very old hosts can read the latest version and update themselves.
+
+use serde::{Deserialize, Serialize};
+use serde_big_array::BigArray;
 
 pub mod frame;
 pub mod ids;
 pub mod relay;
 pub mod session;
+pub mod sign;
 
 /// Protocol version. Bump on any incompatible change to the wire types.
 pub const PROTO_VERSION: u16 = 1;
@@ -29,9 +35,15 @@ pub const UNDO_WINDOW_SECS: u32 = 10;
 /// Ed25519/X25519 public key bytes.
 pub type PublicKey = [u8; 32];
 
-/// Ed25519 signature bytes (64). Kept as a `Vec` for serde; verifiers must
-/// check the length.
-pub type Signature = Vec<u8>;
+/// Ed25519 signature (always exactly 64 bytes on the wire).
+#[derive(Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Signature(#[serde(with = "BigArray")] pub [u8; 64]);
+
+impl std::fmt::Debug for Signature {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "Signature({:02x}{:02x}{:02x}{:02x}…)", self.0[0], self.0[1], self.0[2], self.0[3])
+    }
+}
 
 /// Seconds since the Unix epoch (UTC).
 pub type UnixTime = u64;
