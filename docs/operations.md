@@ -15,14 +15,19 @@
 | Databas (hostar, operatörer, TOTP-hemligheter, närvaro, historik, spärrlista) + relänyckel | volym `relay-data` (SQLite) | Daglig kopia med `sqlite3 .backup`, spara utanför servern |
 | Host-releaser | volym `relay-releases` | Kan återskapas från Robins signerade byggen |
 
-Återställning: stoppa reläet, lägg tillbaka databasfilen, starta. Hostarna återansluter själva.
+| `data_key` | `deploy/secrets/data_key` | **Separat** backup (t.ex. tillsammans med rotnyckelns backup). Utan den går databasen inte att läsa. |
+
+Återställning: stoppa reläet, lägg tillbaka databasfilen och `data_key`, starta. Öppna klienten. Den laddar upp den senaste signerade spärrlistan igen. Hostar som registrerats efter backupen registrerar om sig själva och syns som väntande.
+
+Testa en återställning minst en gång innan familjen börjar använda systemet.
 
 ### Loggar
 
 - Strukturerade loggar (`tracing`) till stdout, läses med `docker compose logs`.
 - Loggas: anslutningar, inloggningsförsök (lyckade/misslyckade), sessioner start/slut, fel.
 - Loggas **aldrig**: lösenord, TOTP-koder, nyckelmaterial, sessionsinnehåll.
-- Hälsokoll: `GET /healthz`.
+- Hälsokoll: `voiddesk-relay healthcheck` (används av Docker). Ingen HTTP-endpoint, eftersom reläet bara har en binär port.
+- Robin ser problem i klienten: reläet är nere, ovanligt många misslyckade inloggningar, klientcertifikat som går ut inom 30 dagar, hostar som ligger efter med uppdateringar.
 
 ## Release av en ny host
 
@@ -30,9 +35,10 @@
 2. Kör `voiddesk-admin sign-release <fil> --version X.Y.Z` på din dator. Den signerar med rotnyckeln och laddar upp.
 3. Hostarna hämtar, kontrollerar signatur och att versionen är nyare, och uppdaterar sig.
 
-## Rotnyckeln
+## Rotnyckeln och operatörs-CA:n
 
-- Skapas med `voiddesk-admin init-root`. Lösenordsskyddad fil.
+- Rotnyckeln skapas med `voiddesk-admin init-root` på en dator du litar på. Förvaras **offline** (USB), används bara för releaser, `RelayConfig` och för att skapa eller byta operatörs-CA:n.
+- Operatörs-CA:n (`voiddesk-admin init-operator-ca`) ligger på din vardagsdator och signerar klienter, hostar och spärrlistor.
 - **Gör en backup offline** (t.ex. USB-sticka i en låda). Utan den kan du inte signera nya klienter eller host-versioner.
 - Om den läcker: alla hostar måste installeras om med en ny publik nyckel. Det finns ingen automatisk väg runt det.
 

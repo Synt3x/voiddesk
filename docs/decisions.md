@@ -2,6 +2,55 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Product check: åtgärder efter oberoende granskning
+- **Område:** Säkerhet / drift
+- **Beslut:** Följande infördes i security.md, architecture.md, protocol.md och operations.md:
+  - Rotnyckeln är strikt offline och signerar bara releaser, operatörs-CA:n och `RelayConfig`. En operatörs-CA på Robins dator signerar klienter, hostar och spärrlistor.
+  - Kodjämförelse när en ny klient eller host godkänns, så att reläet inte kan skjuta in falska.
+  - Spärrlistan har löpnummer och är giltig i 7 dagar. Är den för gammal blir Direct automatiskt Approve.
+  - Det är relä-identiteten som pinnas, och den kan bytas via en rotsignerad `RelayConfig`. `data_key` säkerhetskopieras separat.
+  - A/B-uppdatering med automatisk återgång, och aldrig uppdatering under en session.
+  - Uppdelad lokal kanal (användare/admin), och agenten visar att den är äkta när den skickar Allow.
+  - Godkännanderutor har ingen förvald knapp och en fördröjning på 1 s.
+  - Systeminfo skickas bara end-to-end. Övervakning visas i klienten, och `/healthz` ersattes av ett CLI-kommando.
+- **Varför:** Den oberoende granskningen visade att ett övertaget relä, eller Robins egen dator, annars kunde ge åtkomst till alla hostar eller göra dem oåtkomliga.
+- **Kvar som blockerande:** hur den första installern delas ut och kodsigneras (se roadmap, öppna frågor). Får inte gå till familjen innan det är löst.
+- **Nivå:** TEST
+
+## 2026-11-23 – Alternativ design "Glow" i mockupen
+- **Område:** GUI
+- **Beslut:** En andra sida i mockupen med mjukt violett glas, rundade kort, orange glödande ikoner och turkos status. Blackout ligger kvar tills Robin väljer.
+- **Nivå:** TEST
+
+## 2026-11-23 – Reläet härdas
+- **Område:** Säkerhet / drift
+- **Beslut:** Hotmodell och åtgärder i [security.md](security.md). I korthet: en port, inget webbadmin, gränser och automatisk IP-spärr vid brute force, nya hostar måste godkännas i Relay log, spärrlista signerad av rotnyckeln, container som icke-root med skrivskyddat filsystem och `cap_drop: ALL`, krypterade hemligheter via Docker secret.
+- **Varför:** Robin bad om ett säkert relä. Målet är att ett helt övertaget relä ändå inte ger åtkomst till någon dator.
+- **Nivå:** TEST
+
+## 2026-11-23 – Klienter läggs till med ID, förfrågningar utan session
+- **Område:** Host / säkerhet
+- **Beslut:** Varje operatörsklient har ett eget ID (visas i klientens Settings). I hostens Settings › Clients kan admin lägga till en klient med dess ID och välja Password + accept / Approve login / Direct / Blocked. En klient kan också skicka "Ask to be added" till en host, men **bara när ingen session pågår**. Användaren får då rutan Add / Not now / Block. Max en förfrågan per klient och timme, och funktionen kan stängas av.
+- **Varför:** Robin vill kunna bli tillagd utan att först fjärrstyra, och utan att kunna godkänna sig själv under en session.
+- **Nivå:** TEST
+
+## 2026-11-23 – Fjärrterminal måste slås på av användaren
+- **Område:** Host / säkerhet
+- **Beslut:** PowerShell-åtkomst är av som standard. Bara admin på hosten kan slå på den, och inte medan någon är ansluten. Alla åtkomstinställningar är låsta under en session. I klienten visas "Terminal off" när den inte är påslagen.
+- **Varför:** Robins krav: den som fjärrstyr ska inte kunna ge sig själv mer åtkomst.
+- **Nivå:** TEST
+
+## 2026-11-23 – Fast lösenord tas bort
+- **Område:** Host
+- **Beslut:** Bara engångslösenord. Den som hjälper regelbundet blir betrodd klient i stället (Approve login eller Direct).
+- **Varför:** Robins beslut. Ett fast lösenord blir lätt en svag punkt som delas och aldrig byts.
+- **Nivå:** TEST
+
+## 2026-11-23 – Hostens historik: en rad per händelse
+- **Område:** GUI
+- **Beslut:** History visar tid, statusfärg, klient och händelse på en rad. Block/Add finns bara på rader där det är relevant (förfrågningar, felaktiga lösenord). Inställningar per klient ligger under Settings › Clients.
+- **Nivå:** TEST
+
 ## 2026-11-23 – Kompakta fönster
 - **Område:** GUI
 - **Beslut:** Klientens huvudfönster är litet (cirka 760×600) med flikarna Computers, Relay log och Settings. Vald dator fälls ut i listan i stället för en sidopanel. Sessionsfönstret får vara stort. Hostens fönster (cirka 520×600) har flikarna Home, History och Settings, och inställningarna är grupperade. Chatten i sessionen slås av och på med en knapp.
@@ -83,7 +132,7 @@ Nyast först. En post per beslut.
 - **Invändning:** Claude föreslog att läge 3 inte får lita på enbart reläets signatur. Robin höll med.
 - **Nivå:** TEST
 
-## 2026-11-23 – Lösenord: engångs + valfritt fast
+## 2026-11-23 – Lösenord: engångs + valfritt fast (fast lösenord borttaget, se ovan)
 - **Område:** Säkerhet / host
 - **Beslut:** Ett nytt engångslösenord skapas efter varje session. Admin kan dessutom sätta ett fast lösenord. Lösenordet kontrolleras med en PAKE mellan klient och host, så reläet ser det aldrig.
 - **Nivå:** TEST

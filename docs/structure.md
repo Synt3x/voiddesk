@@ -13,7 +13,8 @@ voiddesk/
     admin/                # voiddesk-admin: rotnyckel, signering, uppladdning
   deploy/
     Dockerfile            # bygger relay i flera steg, liten slutbild
-    docker-compose.yml    # relay på port 51981, volymer för data och releaser
+    docker-compose.yml    # relay på port 51981, härdad (se security.md), volymer för data och releaser
+    secrets/              # data_key, checkas aldrig in
   docs/                   # se README
   .env.example            # alla miljövariabler för reläet, utan värden
 ```

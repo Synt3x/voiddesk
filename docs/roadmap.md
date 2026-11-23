@@ -7,8 +7,11 @@ Grund:
 - [ ] Host som tjänst + agent, autostart som går att stänga av (admin)
 - [ ] Klient: adressbok, grupper, online/offline, senast online, senast aktiv
 - [ ] Skärmbild, mus, tangentbord, end-to-end-kryptering
-- [ ] Tre åtkomstlägen, godkännanderuta, banner med Disconnect, ram runt skärmen
-- [ ] Engångslösenord + valfritt fast lösenord
+- [ ] Åtkomst per klient (Password + accept / Approve login / Direct / Blocked), godkännanderuta, banner med Disconnect, ram runt skärmen
+- [ ] Nyckelhierarki (rot offline + operatörs-CA), kodjämförelse vid enroll/ny host, spärrlista med löpnummer
+- [ ] A/B-uppdatering med automatisk återgång
+- [ ] Integritet: samtycke vid installation (delning av aktivitet), "Clear history" på hosten
+- [ ] Engångslösenord, klienter via ID, "Ask to be added"
 - [ ] Signerade host-uppdateringar och nedladdningssida
 - [ ] Kvalitetslägen (Auto / Speed / Balanced / Quality, 30/60 fps)
 
@@ -19,7 +22,7 @@ Valda tillägg:
 - [ ] Chatt och sessionslogg på hosten
 - [ ] Systeminfo i listan (Windows-version, disk, uptime, väntande uppdateringar)
 - [ ] Endast titta (view-only)
-- [ ] Fjärrterminal (PowerShell utan skärmbild, t.ex. för Windows Update i bakgrunden)
+- [ ] Fjärrterminal (PowerShell utan skärmbild), av tills admin slår på den
 
 ## Senare
 
@@ -33,7 +36,8 @@ Valda tillägg:
 
 - **GUI-ramverk** för klient och host-UI: egui (snabbt att bygga, ritar video direkt i GPU), Slint (snyggare inbyggda kontroller) eller Tauri (webbteknik, enklast att matcha Blackout-designen exakt).
 - **Transport**: QUIC med WebSocket-reserv (rekommenderat för realtid) eller bara WebSocket i första versionen.
-- **Kodsignering** av host-installern (Authenticode). Utan det varnar SmartScreen och Defender kan flagga programmet.
+- **Kodsignering och första installation** (blockerande innan familjen installerar): Authenticode-certifikat, och/eller att installern delas ut utanför reläet. Se security.md, "Öppet".
+- **Design**: Blackout eller Glow (se mockupens två sidor).
 - **Server** för reläet: vilken maskin och IP? (port 51981 bestämd)
 - **Installation**: MSI eller egen exe-installer? Ska relä-adressen och rotnyckelns publika del bakas in vid bygget?
 

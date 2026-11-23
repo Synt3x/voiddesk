@@ -1,0 +1,49 @@
+# VoidDesk relay. Hardened defaults, see docs/security.md.
+# The relay binary does not exist yet; this file defines how it will run.
+services:
+  relay:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: voiddesk-relay:latest
+    restart: unless-stopped
+    ports:
+      - "${VOIDDESK_PORT:-51981}:51981/tcp"
+      - "${VOIDDESK_PORT:-51981}:51981/udp"
+    environment:
+      RUST_LOG: ${RUST_LOG:-info}
+      VOIDDESK_ROOT_PUBKEY: ${VOIDDESK_ROOT_PUBKEY:?set in .env}
+      VOIDDESK_DATA_KEY_FILE: /run/secrets/data_key
+    secrets:
+      - data_key
+    volumes:
+      - relay-data:/data
+      - relay-releases:/releases
+    user: "65532:65532"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 2
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD", "/voiddesk-relay", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+secrets:
+  data_key:
+    file: ./secrets/data_key   # 32 random bytes, create with: openssl rand -out secrets/data_key 32
+
+volumes:
+  relay-data:
+  relay-releases:

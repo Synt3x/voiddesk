@@ -9,20 +9,25 @@ Delade typer ligger i `crates/proto`. Serialisering: `postcard` (kompakt, serde)
 | `HostHello` | host → relä | host-ID, publik nyckel, signatur över utmaning, host-version |
 | `Presence` | host → relä | varje minut: `active_bucket` (now / <5 min / <1 h / >1 h / hidden) |
 | `SessionOffer` | relä → host | en klient vill ansluta: klientcertifikat, sessions-ID |
-| `UpdateAvailable` | relä → host | version, sha256, signatur, nedladdnings-URL |
+| `UpdateAvailable` | relä → host | signerat manifest (produkt, arkitektur, version, sha256, lägsta version) + nedladdnings-URL |
+| `RelayConfig` | relä → host | reläadresser + relä-identitet, signerat av roten, med löpnummer |
 
 ## Klient ↔ relä
 
 | Meddelande | Riktning | Innehåll |
 |---|---|---|
 | `OperatorLogin` | klient → relä | klientcertifikat, signatur över utmaning, TOTP |
-| `HostList` | relä → klient | per host: ID, online, `last_seen`, `active_bucket`, version, systeminfo |
+| `HostList` | relä → klient | per host: ID, signerad hostnyckel, online, `last_seen`, `active_bucket`, version (systeminfo hämtas end-to-end från hosten) |
 | `PresenceChanged` | relä → klient | push när en host går online/offline |
 | `Connect` | klient → relä | host-ID, önskat sessionsslag (control / view / terminal) |
 | `Enroll` | ny klient → relä | publik nyckel, enhetsnamn. Hamnar i reläets historik som "New client wants access". |
 | `RelayLog` | relä → klient | händelser: enroll, misslyckade inloggningar, sessioner, online/offline, uppdateringar |
 | `AcceptClient` | klient → relä | certifikat för en ny klient, signerat med rotnyckeln lokalt |
 | `Block` / `Unblock` | klient → relä | klientnyckel eller IP |
+| `AcceptHost` | klient → relä | godkänn en väntande host så att den syns i adressboken |
+| `AddRequest` | klient → relä → host | "Ask to be added": klient-ID, nyckel, enhetsnamn. Hosten avvisar den om en session pågår. |
+| `RevocationList` | relä → host | spärrade klientnycklar, löpnummer, giltig till (7 dagar), signerat av operatörs-CA:n |
+| `Enroll` / `AcceptHost` | — | kräver att Robin anger/jämför en säkerhetskod (se security.md) |
 
 ## Klient ↔ host (inuti Noise, reläet ser bara krypterade ramar)
 

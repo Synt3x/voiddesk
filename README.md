@@ -16,6 +16,7 @@ All trafik mellan klient och host är **end-to-end-krypterad**. Reläet ser aldr
 |---|---|
 | [docs/decisions.md](docs/decisions.md) | Beslutslogg (nyast först) |
 | [docs/architecture.md](docs/architecture.md) | Komponenter, säkerhetsmodell, nycklar, åtkomstlägen |
+| [docs/security.md](docs/security.md) | Hotmodell och härdning av relä och host |
 | [docs/protocol.md](docs/protocol.md) | Meddelanden mellan klient, relä och host |
 | [docs/structure.md](docs/structure.md) | Planerad mappstruktur och crates |
 | [docs/operations.md](docs/operations.md) | Drift av reläet, releaser, backup, loggar |

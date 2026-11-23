@@ -6,3 +6,4 @@
 /secrets/
 .vscode/
 .idea/
+deploy/secrets/

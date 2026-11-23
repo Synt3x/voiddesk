@@ -36,18 +36,21 @@ Både klient och host ansluter **utåt** till reläet på dess IP/värdnamn och 
 
 ### Admin-verktyg (`crates/admin`)
 `voiddesk-admin` körs på Robins dator med rotnyckeln:
-- `init-root` – skapa rotnyckeln (lösenordsskyddad fil, med backup-instruktion).
-- `sign-client` – signera en operatörsklients publika nyckel.
-- `sign-release` – signera en host-release och ladda upp den till reläet.
+- `init-root` – skapa rotnyckeln (offline, med backup-instruktion).
+- `init-operator-ca` – skapa operatörs-CA:n, signerad av roten.
+- `sign-release` – signera en host-release med roten och ladda upp den till reläet.
+- `relay-config` – signera nya reläadresser/relä-identitet med roten.
+- Klienter, hostar och spärrlistor signeras av operatörs-CA:n direkt i klienten (Relay log → Accept, med kodjämförelse).
 
 ## Nycklar och förtroende
 
 | Nyckel | Var | Används till |
 |---|---|---|
-| Rotnyckel (Ed25519) | Offline hos Robin | Signerar klientcertifikat och host-releaser. Dess publika del är inbyggd i hosten och reläet. |
+| Rotnyckel (Ed25519) | Strikt offline (USB) | Signerar host-releaser, operatörs-CA:n och `RelayConfig`. Dess publika del är inbyggd i hosten och reläet. |
+| Operatörs-CA (Ed25519) | Robins dator, lösenordsskyddad | Signerar klientcertifikat, godkända hostnycklar och spärrlistor. |
 | Klientnyckel (X25519/Ed25519) | Robins dator, lösenordsskyddad | Identitet i Noise-sessionen och mot reläet. |
 | Hostnyckel (X25519/Ed25519) | Hosten, skapas vid installation | Identitet mot reläet och i Noise-sessionen. Klienten låser fast nyckeln första gången. |
-| Relänyckel (TLS) | Reläet, Docker-volym | Transportkryptering. Dess fingeravtryck låses fast i klient och host. |
+| Relä-identitet | Reläet, krypterad med `data_key` | Signerar reläets TLS-certifikat. Dess fingeravtryck låses fast i klient och host och kan bytas via `RelayConfig`. |
 
 ## Åtkomst per klient (på hosten)
 
@@ -60,18 +63,26 @@ Hosten håller en lista över klienter (identifierade av sin nyckel) med status:
 | Trusted · Direct | Signerad klient, inget godkännande |
 | Blocked | Nekas direkt, ingen ruta visas |
 
-Hostens flik **History** visar varje klient med senaste händelse och knapparna **Block** / **Trust**. En betrodd klient växlar mellan Approve login och Direct.
+Varje klient har ett eget **klient-ID**. Hosten hanterar klienter på två ställen:
+- **History**: en rad per händelse (tid, status, klient, vad). Block/Add på förfrågningar och felaktiga lösenord.
+- **Settings › Clients**: lista med åtkomstnivå per klient, och "lägg till med klient-ID".
+
+En klient kan skicka **Ask to be added** när ingen session pågår. Användaren väljer Add (med Approve login eller Direct), Not now eller Block.
 
 | Åtgärd | Vem får |
 |---|---|
-| Block, Deny, Disconnect | Alla användare på datorn |
-| Trust, Unblock, byta till Direct, ta bort betrodd | Bara administratör |
-| Fast lösenord, reläadress, autostart | Bara administratör |
+| Block, Deny, Disconnect, Not now | Alla användare på datorn |
+| Add, Unblock, ändra åtkomstnivå | Admin, och bara när ingen session pågår |
+| Fjärrterminal på/av, reläadress, autostart | Admin, och bara när ingen session pågår |
 
 Gäller alltid:
+- Bara engångslösenord. Ett nytt skapas efter varje session och efter 3 fel.
 - Banner med namn, tid och **Disconnect** så länge en session pågår. Ram runt skärmen.
 - Godkännanderutan nekar automatiskt efter 30 s och har länken "Block this client".
 - Det går aldrig att ändra hostens åtkomst från klienten.
+- Fjärrterminal (PowerShell) är av tills admin slår på den.
+
+Se även [security.md](security.md).
 
 ## Kryptering
 
