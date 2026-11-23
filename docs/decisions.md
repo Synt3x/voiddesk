@@ -2,6 +2,14 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Delning på som standard (systemljud och senast aktiv)
+- **Område:** Host / integritet
+- **Beslut:** Under Settings › Sharing på hosten är både "Share system audio" och "Show when I was last active" **på** som standard. Kryssrutan "Hear system audio" i förfrågan är därför ikryssad som standard, men användaren kan kryssa ur den vid varje förfrågan.
+- **Varför:** Robins val. Han hjälper familjen och vill höra ljud och se aktivitet utan extra steg.
+- **Invändning:** Claude föreslog att båda skulle vara av som standard av integritetsskäl. Systemljud kan avslöja samtal, musik eller videomöten, och "senast aktiv" visar när någon sitter vid datorn. Robin valde på som standard. Det mildras av att användaren ser valet i varje förfrågan och kan stänga av båda under Settings › Sharing, och av att bannern visar när någon är ansluten.
+- **Ersätter:** standardvärdet i punkt 10 i "Product check: ny design".
+- **Nivå:** TEST
+
 ## 2026-11-23 – Mörkt tema överallt + ljud-popover i sessionen
 - **Område:** GUI
 - **Beslut:**
@@ -22,7 +30,7 @@ Nyast först. En post per beslut.
   7. Nycklar läggs till med klient-ID + kodjämförelse, inte genom att klistra in ett fingeravtryck.
   8. Läget väljs per nyckel: Direct / Approve login / Blocked.
   9. Att ta bort en nyckel gäller direkt och avslutar en pågående session från den klienten. Undo visas i 10 s, ingen bekräftelse.
-  10. Systemljud blir en inställning på hosten (av som standard) plus en kryssruta i förfrågan (urkryssad som standard, av integritetsskäl).
+  10. Systemljud blir en inställning på hosten plus en kryssruta i förfrågan. *(Standardvärdet ändrat till på, se "Delning på som standard".)*
   11. En inkommande förfrågan nekas automatiskt efter 30 s.
   12. End session avslutar utan bekräftelse.
   13. Frame rate 15 / 30 / 60 / Auto, Auto som standard.

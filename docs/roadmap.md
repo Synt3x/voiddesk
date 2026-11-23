@@ -21,7 +21,7 @@ Valda tillägg:
 - [ ] Omstart + automatisk återanslutning (även till inloggningsskärmen)
 - [ ] Sessionslogg (ingen chatt)
 - [ ] Favoriter, "Remove from list" med Undo, sessionsinställningar per dator
-- [ ] Systemljud som inställning (av som standard)
+- [ ] Systemljud som inställning (på som standard, kan kryssas ur per förfrågan)
 - [ ] Systeminfo i listan (Windows-version, disk, uptime, väntande uppdateringar)
 - [ ] Endast titta (view-only)
 - [ ] Fjärrterminal (PowerShell utan skärmbild), av tills admin slår på den

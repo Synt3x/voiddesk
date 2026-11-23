@@ -81,7 +81,7 @@ En klient kan skicka **Ask to be added** när ingen session pågår. Användaren
 Gäller alltid:
 - Bara engångslösenord. Ett nytt skapas efter varje session och efter 3 fel.
 - Banner med namn, tid och **Disconnect** så länge en session pågår. Ram runt skärmen.
-- Godkännanderutan: "See my screen" är alltid med (Required). Valbara: styra mus och tangentbord, skicka och ta emot filer, höra systemljud (av som standard, och bara om systemljud är påslaget i hostens inställningar). Decline / Accept utan förvald knapp och med 1 s fördröjning. Nekas automatiskt efter 30 s, och har länken "Block this client".
+- Godkännanderutan: "See my screen" är alltid med (Required). Valbara: styra mus och tangentbord, skicka och ta emot filer, höra systemljud (ikryssad som standard, går att kryssa ur vid varje förfrågan, och visas bara om "Share system audio" är på i hostens inställningar). Decline / Accept utan förvald knapp och med 1 s fördröjning. Nekas automatiskt efter 30 s, och har länken "Block this client".
 - Det går aldrig att ändra hostens åtkomst från klienten.
 - Fjärrterminal (PowerShell) är av tills admin slår på den.
 
