@@ -27,7 +27,7 @@ Nyast först. En post per beslut.
   20. Offline-datorer är nedtonade med "Last online …". Nytt: favoriter fästa överst, och "Remove from list" i ⋯-menyn (med Undo). Ingen Wake-on-LAN och ingen "notify when online".
 - **Varför:** Product check av den nya designen med Robin.
 - **Ersätter:** hostens Settings › Clients som enda plats för klienter (nu på Home, hopfällbart), kvalitetslägena 30/60 fps, och chatten i sessionen.
-- **Kvar att göra:** mockupen i `mockup/` visar ännu inte punkterna 2, 5, 8, 9, 10, 17–20. Den uppdateras av designsessionen eller på begäran.
+- **Mockup:** alla punkter visas i [mockup2/](../mockup2/README.md) (live: https://claude.ai/artifact/E8ngTgoh824rFv6qdgRiVH). Den visar också två små tillägg: "Rename" i ⋯-menyn och en ljudknapp i sessionen. Namnet i gränssnittet är "voiddesk". `mockup/` sparas som historik.
 - **Nivå:** TEST
 
 ## 2026-11-23 – Ny design: platt och färgstark (ersätter "Glow överallt")
