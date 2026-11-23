@@ -98,5 +98,8 @@ Se [deploy/docker-compose.yml](../deploy/docker-compose.yml):
   - Add föreslår Approve login, aldrig Direct.
 - **Ärligt**: på hemdatorer är huvudkontot oftast administratör. Admin-kravet skyddar då mot misstag och mot andra konton på datorn, inte mot den som sitter vid datorn.
 
-## Öppet (kräver Robins beslut)
-- **Första installationen**: reläet kan inte vara den enda källan till installern. Ett övertaget relä skulle annars kunna dela ut en installer med falsk rotnyckel. Alternativ: Authenticode-signerad installer (namnet syns i Windows), eller att Robin delar ut installern själv (USB/länk från annat ställe) och reläet bara erbjuder uppdateringar.
+## Installation och uppdateringar via GitHub
+- Installer och uppdateringar publiceras **bara på GitHub Releases**. Reläet säger bara "version X finns". Ett övertaget relä kan alltså inte dela ut en falsk installer.
+- Varje release har ett manifest signerat av rotnyckeln. Hosten hämtar filen och manifestet från en inbyggd GitHub-adress, inte från en adress som reläet anger, och kontrollerar signatur och sha256 innan installation.
+- GitHub-kontot ska ha tvåfaktorsinloggning (helst passkey eller säkerhetsnyckel). Release-filer laddas upp av Robin, inte av en automatisk CI med bred token.
+- Kvarstående: installern är inte Authenticode-signerad, så SmartScreen visar "Unknown publisher" vid första installationen. Robin bör hjälpa till eller förklara det vid installationen. Kodsignering rekommenderas längre fram.

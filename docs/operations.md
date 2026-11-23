@@ -13,7 +13,6 @@
 | Vad | Var | Backup |
 |---|---|---|
 | Databas (hostar, operatörer, TOTP-hemligheter, närvaro, historik, spärrlista) + relänyckel | volym `relay-data` (SQLite) | Daglig kopia med `sqlite3 .backup`, spara utanför servern |
-| Host-releaser | volym `relay-releases` | Kan återskapas från Robins signerade byggen |
 
 | `data_key` | `deploy/secrets/data_key` | **Separat** backup (t.ex. tillsammans med rotnyckelns backup). Utan den går databasen inte att läsa. |
 
@@ -32,8 +31,12 @@ Testa en återställning minst en gång innan familjen börjar använda systemet
 ## Release av en ny host
 
 1. Bygg hosten (`cargo build -p voiddesk-host --release`).
-2. Kör `voiddesk-admin sign-release <fil> --version X.Y.Z` på din dator. Den signerar med rotnyckeln och laddar upp.
-3. Hostarna hämtar, kontrollerar signatur och att versionen är nyare, och uppdaterar sig.
+2. Kör `voiddesk-admin sign-release <fil> --version X.Y.Z` med rotnyckeln (USB). Det skapar ett signerat `manifest.json`.
+3. Skapa en GitHub Release `vX.Y.Z` och ladda upp installern och `manifest.json`.
+4. Kör `voiddesk-admin announce X.Y.Z`. Reläet berättar för hostarna att versionen finns.
+5. Hostarna hämtar från GitHub, kontrollerar signatur och sha256, och uppdaterar sig när ingen session pågår.
+
+Nya användare laddar ner installern från GitHub Releases-sidan (länken skickar du själv).
 
 ## Rotnyckeln och operatörs-CA:n
 

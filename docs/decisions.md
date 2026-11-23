@@ -2,6 +2,19 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Design: Blackout på klienten, Glow på hosten
+- **Område:** GUI
+- **Beslut:** Robins operatörsklient använder Blackout (svart, kompakt, en orange accent). Allt familjen ser på hosten (huvudfönster, godkännanderuta, förfrågan, banner, fältikon) använder Glow: violett glas, rundade kort, orange glödande ikoner och turkos för status. Mockupens sida "VoidDesk (Mix)" är referensen.
+- **Varför:** Robin valde mix. Glow känns vänligare för icke-tekniska användare, och Blackout är effektivt för operatören.
+- **Nivå:** TEST
+
+## 2026-11-23 – Installer och uppdateringar via GitHub Releases (ersätter nedladdning från reläet)
+- **Område:** Releaser / säkerhet
+- **Beslut:** Reläet delar aldrig ut filer, det meddelar bara att en ny version finns. Hosten hämtar fil och rotsignerat manifest från en inbyggd GitHub Releases-adress. Nya användare får länken till GitHub av Robin.
+- **Varför:** Löser den blockerande punkten från product check: ett övertaget relä kan inte dela ut en falsk installer.
+- **Invändning:** Claude rekommenderade Authenticode-signering. Robin valde GitHub utan kodsignering tills vidare, så SmartScreen visar "Unknown publisher" vid första installationen.
+- **Nivå:** TEST
+
 ## 2026-11-23 – Product check: åtgärder efter oberoende granskning
 - **Område:** Säkerhet / drift
 - **Beslut:** Följande infördes i security.md, architecture.md, protocol.md och operations.md:
@@ -14,7 +27,7 @@ Nyast först. En post per beslut.
   - Godkännanderutor har ingen förvald knapp och en fördröjning på 1 s.
   - Systeminfo skickas bara end-to-end. Övervakning visas i klienten, och `/healthz` ersattes av ett CLI-kommando.
 - **Varför:** Den oberoende granskningen visade att ett övertaget relä, eller Robins egen dator, annars kunde ge åtkomst till alla hostar eller göra dem oåtkomliga.
-- **Kvar som blockerande:** hur den första installern delas ut och kodsigneras (se roadmap, öppna frågor). Får inte gå till familjen innan det är löst.
+- **Kvar som blockerande:** hur den första installern delas ut. Löst med GitHub Releases (se posten ovan).
 - **Nivå:** TEST
 
 ## 2026-11-23 – Alternativ design "Glow" i mockupen
@@ -116,7 +129,7 @@ Nyast först. En post per beslut.
 - **Varför:** Ett intrång på reläet ska inte kunna skapa nya klienter eller skicka ut skadliga uppdateringar till alla hostar.
 - **Nivå:** TEST
 
-## 2026-11-23 – Bara hosten distribueras och uppdateras via reläet
+## 2026-11-23 – Bara hosten distribueras och uppdateras via reläet (ersatt av GitHub Releases)
 - **Område:** Releaser
 - **Beslut:** Robin laddar upp signerade host-versioner till reläet. Hostarna kontrollerar signaturen och uppdaterar sig själva (ingen nedgradering). Reläet har en nedladdningssida för nya användare. Klienten distribueras inte via reläet.
 - **Nivå:** TEST

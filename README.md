@@ -2,7 +2,7 @@
 
 Egen fjärrstyrning för Windows-datorer, skriven i Rust.
 
-- **Relä** – den enda publika delen. Körs i Docker. Håller koll på vilka hostar som är online, kopplar ihop klient och host, och delar ut signerade host-uppdateringar.
+- **Relä** – den enda publika delen. Körs i Docker. Håller koll på vilka hostar som är online, kopplar ihop klient och host, och meddelar när en ny host-version finns på GitHub Releases.
 - **Host** – körs på användarens Windows-dator som en tjänst. Startar med datorn, visar notis när någon är ansluten och frågar om lov enligt valt läge.
 - **Klient** – operatörsprogrammet på din egen dator. Adressbok med online-status, fjärrstyrning, filer, terminal.
 

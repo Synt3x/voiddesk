@@ -17,7 +17,7 @@ Både klient och host ansluter **utåt** till reläet på dess IP/värdnamn och 
   - Närvaro: online/offline, `last_seen`, grov `last_active` (om användaren tillåter).
   - Autentisera operatörer (klientcertifikat signerat av rotnyckeln + TOTP).
   - Koppla ihop klient och host och vidarebefordra krypterade ramar. Reläet kan inte läsa innehållet.
-  - Lagra host-releaser med signatur, nedladdningssida för senaste versionen.
+  - Meddela hostar (och klienten) när en ny host-version finns på **GitHub Releases**. Reläet lagrar och delar aldrig ut installationsfiler.
   - Rate limiting på inloggning och anslutningsförsök.
 - Lagring: SQLite i en Docker-volym, plus en mapp för release-filer.
 

@@ -9,7 +9,7 @@ Delade typer ligger i `crates/proto`. Serialisering: `postcard` (kompakt, serde)
 | `HostHello` | host → relä | host-ID, publik nyckel, signatur över utmaning, host-version |
 | `Presence` | host → relä | varje minut: `active_bucket` (now / <5 min / <1 h / >1 h / hidden) |
 | `SessionOffer` | relä → host | en klient vill ansluta: klientcertifikat, sessions-ID |
-| `UpdateAvailable` | relä → host | signerat manifest (produkt, arkitektur, version, sha256, lägsta version) + nedladdnings-URL |
+| `UpdateAvailable` | relä → host | bara versionsnummer. Hosten hämtar manifest (signerat: produkt, arkitektur, version, sha256, lägsta version) och fil från sin inbyggda GitHub Releases-adress. |
 | `RelayConfig` | relä → host | reläadresser + relä-identitet, signerat av roten, med löpnummer |
 
 ## Klient ↔ relä

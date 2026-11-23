@@ -18,7 +18,6 @@ services:
       - data_key
     volumes:
       - relay-data:/data
-      - relay-releases:/releases
     user: "65532:65532"
     read_only: true
     tmpfs:
@@ -46,4 +45,3 @@ secrets:
 
 volumes:
   relay-data:
-  relay-releases:

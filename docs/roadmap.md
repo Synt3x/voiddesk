@@ -12,7 +12,7 @@ Grund:
 - [ ] A/B-uppdatering med automatisk återgång
 - [ ] Integritet: samtycke vid installation (delning av aktivitet), "Clear history" på hosten
 - [ ] Engångslösenord, klienter via ID, "Ask to be added"
-- [ ] Signerade host-uppdateringar och nedladdningssida
+- [ ] Signerade host-uppdateringar via GitHub Releases (reläet meddelar bara)
 - [ ] Kvalitetslägen (Auto / Speed / Balanced / Quality, 30/60 fps)
 
 Valda tillägg:
@@ -36,8 +36,8 @@ Valda tillägg:
 
 - **GUI-ramverk** för klient och host-UI: egui (snabbt att bygga, ritar video direkt i GPU), Slint (snyggare inbyggda kontroller) eller Tauri (webbteknik, enklast att matcha Blackout-designen exakt).
 - **Transport**: QUIC med WebSocket-reserv (rekommenderat för realtid) eller bara WebSocket i första versionen.
-- **Kodsignering och första installation** (blockerande innan familjen installerar): Authenticode-certifikat, och/eller att installern delas ut utanför reläet. Se security.md, "Öppet".
-- **Design**: Blackout eller Glow (se mockupens två sidor).
+- **Kodsignering** (Authenticode): rekommenderas längre fram så att SmartScreen slutar varna. Installern kommer från GitHub (beslutat).
+- **GitHub-repo**: namn och om det ska vara publikt (releaser måste kunna laddas ner utan inloggning).
 - **Server** för reläet: vilken maskin och IP? (port 51981 bestämd)
 - **Installation**: MSI eller egen exe-installer? Ska relä-adressen och rotnyckelns publika del bakas in vid bygget?
 
