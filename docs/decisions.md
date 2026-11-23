@@ -2,6 +2,12 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Glow överallt
+- **Område:** GUI
+- **Beslut:** Även klientens huvudfönster använder Glow. Hela produkten (klient, session och host) har samma utseende: violett glas, rundade kort, orange glödande primärknappar och turkos för online/OK. Blackout används inte längre i VoidDesk. Mockupens sida "VoidDesk (Glow)" är referensen.
+- **Ersätter:** "Design: Blackout på klienten, Glow på hosten".
+- **Nivå:** TEST
+
 ## 2026-11-23 – Hosten utan historikflik, sessionsskärmen i Glow
 - **Område:** GUI
 - **Beslut:** Hostens fönster är mindre (cirka 400×500) och har bara flikarna Home och Settings. Historiklistan är borttagen från hosten och fältikonens meny (Home visar bara senaste session). Förfrågningar hanteras i en egen ruta. Klientens sessionsfönster (fjärrskärmen) använder Glow-färgerna, medan klientens huvudfönster ligger kvar i Blackout.
@@ -9,7 +15,7 @@ Nyast först. En post per beslut.
 - **Ersätter:** "Hostens historik: en rad per händelse".
 - **Nivå:** TEST
 
-## 2026-11-23 – Design: Blackout på klienten, Glow på hosten
+## 2026-11-23 – Design: Blackout på klienten, Glow på hosten (ersatt av "Glow överallt")
 - **Område:** GUI
 - **Beslut:** Robins operatörsklient använder Blackout (svart, kompakt, en orange accent). Allt familjen ser på hosten (huvudfönster, godkännanderuta, förfrågan, banner, fältikon) använder Glow: violett glas, rundade kort, orange glödande ikoner och turkos för status. Mockupens sida "VoidDesk (Mix)" är referensen.
 - **Varför:** Robin valde mix. Glow känns vänligare för icke-tekniska användare, och Blackout är effektivt för operatören.
@@ -121,7 +127,7 @@ Nyast först. En post per beslut.
 
 ## 2026-11-23 – Designen poleras som för kunder
 - **Område:** GUI
-- **Beslut:** Användarna är familj och vänner (testnivå), men design och texter ska hålla kund-/företagsnivå. Blackout-designsystemet används för klient och host.
+- **Beslut:** Användarna är familj och vänner (testnivå), men design och texter ska hålla kund-/företagsnivå. Blackout användes först (ersatt av Glow).
 - **Varför:** Robins önskan. Icke-tekniska användare ska känna förtroende för programmet.
 - **Nivå:** TEST (med LIVE-krav på design)
 
