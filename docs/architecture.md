@@ -52,7 +52,7 @@ Både klient och host ansluter **utåt** till reläet på dess IP/värdnamn och 
 | Operatörs-CA (Ed25519) | Robins dator, lösenordsskyddad | Signerar klientcertifikat, godkända hostnycklar och spärrlistor. |
 | Klientnyckel (X25519/Ed25519) | Robins dator, lösenordsskyddad | Identitet i Noise-sessionen och mot reläet. |
 | Hostnyckel (X25519/Ed25519) | Hosten, skapas vid installation | Identitet mot reläet och i Noise-sessionen. Klienten låser fast nyckeln första gången. |
-| Relä-identitet | Reläet, krypterad med `data_key` | Signerar reläets TLS-certifikat. Dess fingeravtryck låses fast i klient och host och kan bytas via `RelayConfig`. |
+| Relä-identitet | Reläet, krypterad med `data_key` | Signerar reläets TLS-certifikat. Dess fingeravtryck låses fast i klient och host och kan bytas via `RelayConfig`. Adressen skrivs in. Hur identiteten kontrolleras vid första kontakten är en öppen fråga. |
 
 ## Åtkomst per klient (på hosten)
 
@@ -90,7 +90,7 @@ Se även [security.md](security.md).
 ## Installation och ihopparning av en ny host
 
 **Installern** är en fil, `VoidDesk-Host-Setup.exe`, byggd med Tauri/NSIS i CI. Den är osignerad tills vidare, så SmartScreen visar "Unknown publisher". Tyst installation (`/S`) är bra att ha. Installern körs som administratör och:
-1. installerar tjänsten och agenten, och registrerar hosten på reläet (reläadress och fingeravtryck är inbakade vid bygget);
+1. installerar tjänsten och agenten, och registrerar hosten på reläet. Reläets adress **skrivs in** i installern (port 51981 om ingen anges). Fingeravtrycket är tills vidare inbakat vid bygget (öppen fråga);
 2. visar sist en skärm med **Host ID** och en **kod på 6 siffror**, plus kryssrutan *"Let Robin connect without asking"* (namnet är inbakat vid bygget). Kryssrutan är av som standard.
 
 **Robins klient** (bara Admin-roll) visar ett kort överst i My computers:

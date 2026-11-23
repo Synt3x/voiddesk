@@ -2,6 +2,20 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Svar på "vad saknas": reläadress, nycklar, avinstallation, testplan
+- **Område:** Säkerhet / drift / installation
+- **Källa:** Robins svar, vidarebefordrade av designsessionen.
+- **Beslut:**
+  1. Namnet "Robin" får stå i den publika dokumentationen.
+  2. Reläets adress **skrivs in** i både host och klient. Den bakas inte in. Installern är NSIS (redan beslutat).
+  3. Robin accepterar att klientens adressbok försvinner om datorn går förlorad. Ingen återställning byggs för den.
+  4. Uppdatering av `client.exe` görs senare, som ett GitHub-ärende.
+  5. Avinstallation av hosten och en testplan för varje release läggs till i roadmap.
+- **Öppet, inte beslutat:** spärrlistans 7 dagar (förslag 30), förlorad telefon/TOTP, förlorad operatörs-CA, och hur reläets identitet kontrolleras vid första kontakten (förslag: rotsignerad `RelayConfig` i `ServerHello`, se protocol.md).
+- **Följd:** en inskriven adress får inte leda till "lita på första kontakten". Tills frågan är avgjord sätts relä-fingeravtrycket in vid bygget som förut.
+- **Ersätter:** "Reläets IP/värdnamn … sätts in vid bygget" i "Ett publikt repo".
+- **Nivå:** TEST
+
 ## 2026-11-23 – README på engelska med skärmdumpar
 - **Område:** Dokumentation
 - **Beslut:** README börjar på engelska (repot är publikt) med en kort beskrivning, "Vibe-coded with Claude", status och skärmdumpar från mockupen (`docs/screenshots/`, renderade i 2x). Därefter kommer funktionslistan, kom igång och licensen. Den svenska dokumentationslistan ligger längre ner. Skärmdumparna innehåller bara påhittade exempeldata.

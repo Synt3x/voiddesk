@@ -6,6 +6,20 @@ Delade typer ligger i `crates/proto` (`relay.rs`, `session.rs`, `frame.rs`, `ids
 
 Reläet skickar alltid först `ServerHello { proto_version, latest_host_version, challenge }`. De två första fälten ändras **aldrig** och flyttas aldrig. Nya fält får bara läggas till sist. En host i vilken version som helst kan alltså läsa senaste version, uppdatera från GitHub och ansluta igen, även om reläet har ett nyare protokoll. Testet `server_hello_prefix_is_frozen` vaktar detta.
 
+### Förslag: RelayConfig vid första kontakt (inte beslutat, inte byggt)
+
+Adressen skrivs in, och bara rotnyckelns publika del är inbakad. Hosten och klienten litar på reläet om det kan visa en rotsignerad `RelayConfig` som stämmer med nyckeln i TLS-anslutningen. Inget fingeravtryck behöver skrivas in.
+
+1. `ServerHello` får ett nytt fält **sist**: `relay_config: Option<SignedBlob>`. De två frysta fälten ändras inte. Fältet bör läggas till före första releasen, för en ny läsare kan inte avkoda ett äldre, kortare `ServerHello`.
+2. Innehållet i `RelayConfig` måste definieras: adresser, relä-identitet, löpnummer.
+3. TLS-kontrollen godtar tillfälligt en okänd nyckel vid första kontakten. Direkt efter `ServerHello` kontrolleras rotsignaturen, och att `RelayConfig` innehåller **den relä-identitet som TLS-anslutningen faktiskt använde**. Stämmer det inte stängs anslutningen. Inget skickas före det: ingen `Hello`, ingen signatur, ingen TOTP. Sedan låses identiteten fast.
+4. Den inskrivna adressen behöver inte finnas i listan (t.ex. en LAN-adress). Det är nyckeln som kontrolleras, inte adressen.
+5. **Gammal config:** vid första kontakten finns inget sparat löpnummer, så en äldre `RelayConfig` för en läckt relä-nyckel skulle godtas. Motåtgärd: ett lägsta löpnummer sätts in vid bygget.
+6. **Start av ett nytt relä:** relä-identiteten skapas vid första starten, Robin signerar `RelayConfig` med rotnyckeln och importerar filen på servern. Det kan inte göras via klienten, eftersom den också behöver `RelayConfig` för att ansluta.
+7. Extra skydd: `challenge_bytes` bör täcka relä-identiteten, så att en signatur inte kan skickas vidare till ett annat relä.
+
+Saknas också i dag: ett eget prefix (`BlobKind`) och ett meddelande för en **rotsignerad operatörs-CA**. Det behövs om operatörs-CA:n ska kunna bytas ut utan att hostarna installeras om.
+
 ## Signaturer
 
 Varje signerad sak har ett eget prefix (`crates/proto/src/sign.rs`), så en signatur aldrig kan återanvändas som en annan typ:

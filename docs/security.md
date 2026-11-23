@@ -107,7 +107,8 @@ Se [deploy/docker-compose.yml](../deploy/docker-compose.yml):
 
 ## Publikt repo
 - Koden och releaserna ligger i **ett publikt GitHub-repo**. Inget hemligt får finnas där: rotnyckeln, operatörs-CA:n, admin-filer, `.env` och `deploy/secrets/` checkas aldrig in.
-- Reläets IP/värdnamn och relä-fingeravtryck hårdkodas inte. De sätts in vid bygget från Actions-variabler och -secrets.
+- Reläets adress finns varken i koden eller i bygget. Den **skrivs in** i installern och i klienten. Relä-fingeravtrycket sätts tills vidare in vid bygget från en Actions-variabel.
+- En inskriven adress får aldrig ge "lita på första kontakten" (TOFU). Då kan någon i samma nätverk utge sig för att vara reläet. Hosten och klienten ska kontrollera reläets identitet **innan** de skickar något (nyckel, signatur, TOTP). Hur det görs utan fingeravtryck i bygget är en öppen fråga, se förslaget i protocol.md.
 - CI kör secret scanning (t.ex. gitleaks) på varje push. GitHubs egen secret scanning och push protection ska vara påslagna.
 - Säkerhetsproblem rapporteras privat via GitHubs "private vulnerability reporting" (se SECURITY.md).
 

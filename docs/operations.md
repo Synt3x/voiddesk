@@ -15,14 +15,14 @@
 
 Allt ligger i **ett publikt repo**: koden och GitHub Releases. Hostar uppdaterar sig därifrån utan token.
 
-**Insatt vid bygget, aldrig i koden** (Actions-variabler/secrets): reläets IP/värdnamn och port, relä-fingeravtrycket, rotnyckelns publika del och hjälparens namn i installern.
+**Insatt vid bygget, aldrig i koden** (Actions-variabler/secrets): rotnyckelns publika del, hjälparens namn i installern, och tills vidare relä-fingeravtrycket (öppen fråga, se roadmap.md). **Reläets adress bakas inte in**, den skrivs in i installern och i klienten. Port 51981 används om ingen port anges.
 
 **Repo-inställningar (Robins val):** stäng av eller begränsa issues och PR från utomstående, slå på secret scanning, push protection och private vulnerability reporting.
 
 - Körs med `docker compose -f deploy/docker-compose.yml up -d` på en server med publik IP. Ett domännamn behövs inte.
 - Port **51981** (TCP och UDP) måste vara öppen i serverns brandvägg.
-- Första starten skapar reläets nyckel i volymen `relay-data` och skriver ut dess fingeravtryck. Fingeravtrycket bakas in i host-installern och anges i klienten.
-- Byter du server: flytta volymen `relay-data` så att nyckeln följer med. Annars måste alla hostar få en ny installation.
+- Första starten skapar reläets nyckel i volymen `relay-data` och skriver ut dess fingeravtryck. Fingeravtrycket sätts tills vidare in i host-installern vid bygget och anges i klienten (öppen fråga, se roadmap.md).
+- Byter du server: flytta volymen `relay-data` så att nyckeln följer med. Byter du bara adress räcker en ny rotsignerad `RelayConfig` via det gamla reläet, eller att den nya adressen skrivs in på hosten.
 - Konfiguration via miljövariabler, se `.env.example`. `.env` checkas aldrig in.
 
 ### Data och backup
@@ -59,8 +59,19 @@ Nya användare laddar ner installern från GitHub Releases-sidan (länken skicka
 
 - Rotnyckeln skapas med `voiddesk-admin init-root` på en dator du litar på. Förvaras **offline** (USB), används bara för releaser, `RelayConfig` och för att skapa eller byta operatörs-CA:n.
 - Operatörs-CA:n (`voiddesk-admin init-operator-ca`) ligger på din vardagsdator och signerar klienter, hostar och spärrlistor.
-- **Gör en backup offline** (t.ex. USB-sticka i en låda). Utan den kan du inte signera nya klienter eller host-versioner.
-- Om den läcker: alla hostar måste installeras om med en ny publik nyckel. Det finns ingen automatisk väg runt det.
+
+### Backup av nycklarna
+
+| Nyckel | Var | Backup | Om den går förlorad |
+|---|---|---|---|
+| Rotnyckel | USB, offline | En andra USB-sticka på ett annat ställe | Inga host-uppdateringar, ingen ny `RelayConfig`, ingen ny operatörs-CA. Alla hostar måste installeras om med en ny publik nyckel. |
+| Operatörs-CA | Robins dator | **Öppen fråga:** lösenordsskyddad kopia offline, eller en rotsignerad ersättare | Inga nya klienter, hostar eller spärrlistor. När spärrlistan går ut blir Direct till Approve login. |
+| `data_key` | `deploy/secrets/data_key` på servern | Separat, inte i samma kopia som databasen | Databasen går inte att läsa: relä-identiteten och TOTP-hemligheterna är borta. |
+| Klientnyckel | Robins dator | Ingen. Skapa en ny klient och signera den med operatörs-CA:n. | Den nya klienten måste läggas till på varje host. |
+| Adressbok (anteckningar, favoriter) | Robins dator | **Ingen. Robin accepterar att den försvinner.** | Datorlistan kommer från reläet, men anteckningar, favoriter och namn är borta. |
+| Telefon med TOTP | Robins telefon | **Öppen fråga** | Robin kan inte logga in på reläet. |
+
+- Om rotnyckeln läcker: alla hostar måste installeras om med en ny publik nyckel. Det finns ingen automatisk väg runt det.
 
 ## Felsökning
 
