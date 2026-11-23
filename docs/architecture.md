@@ -64,7 +64,7 @@ Hosten håller en lista över klienter (identifierade av sin nyckel) med status:
 | Blocked | Nekas direkt, ingen ruta visas |
 
 Varje klient har ett eget **klient-ID**. Hosten hanterar klienter på två ställen:
-- **History**: en rad per händelse (tid, status, klient, vad). Block/Add på förfrågningar och felaktiga lösenord.
+- **Home**: ID, engångslösenord och senaste session. Ingen historiklista på hosten. Förfrågningar visas som en egen ruta (Add / Not now / Block), och den fullständiga historiken finns i Robins Relay log.
 - **Settings › Clients**: lista med åtkomstnivå per klient, och "lägg till med klient-ID".
 
 En klient kan skicka **Ask to be added** när ingen session pågår. Användaren väljer Add (med Approve login eller Direct), Not now eller Block.

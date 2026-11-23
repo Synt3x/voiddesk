@@ -2,6 +2,13 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Hosten utan historikflik, sessionsskärmen i Glow
+- **Område:** GUI
+- **Beslut:** Hostens fönster är mindre (cirka 400×500) och har bara flikarna Home och Settings. Historiklistan är borttagen från hosten och fältikonens meny (Home visar bara senaste session). Förfrågningar hanteras i en egen ruta. Klientens sessionsfönster (fjärrskärmen) använder Glow-färgerna, medan klientens huvudfönster ligger kvar i Blackout.
+- **Varför:** Robins önskan om ett enklare och mindre host-fönster, och samma utseende på skärmen som hosten.
+- **Ersätter:** "Hostens historik: en rad per händelse".
+- **Nivå:** TEST
+
 ## 2026-11-23 – Design: Blackout på klienten, Glow på hosten
 - **Område:** GUI
 - **Beslut:** Robins operatörsklient använder Blackout (svart, kompakt, en orange accent). Allt familjen ser på hosten (huvudfönster, godkännanderuta, förfrågan, banner, fältikon) använder Glow: violett glas, rundade kort, orange glödande ikoner och turkos för status. Mockupens sida "VoidDesk (Mix)" är referensen.
@@ -59,7 +66,7 @@ Nyast först. En post per beslut.
 - **Varför:** Robins beslut. Ett fast lösenord blir lätt en svag punkt som delas och aldrig byts.
 - **Nivå:** TEST
 
-## 2026-11-23 – Hostens historik: en rad per händelse
+## 2026-11-23 – Hostens historik: en rad per händelse (ersatt, historiken borttagen från hosten)
 - **Område:** GUI
 - **Beslut:** History visar tid, statusfärg, klient och händelse på en rad. Block/Add finns bara på rader där det är relevant (förfrågningar, felaktiga lösenord). Inställningar per klient ligger under Settings › Clients.
 - **Nivå:** TEST
