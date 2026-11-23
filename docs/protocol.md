@@ -42,7 +42,7 @@ Signaturer är alltid exakt 64 byte (Ed25519).
 | `Connect` | klient → relä | host-ID, önskat sessionsslag (control / view / terminal) |
 | `Enroll` | ny klient → relä | publik nyckel, enhetsnamn. Hamnar i reläets historik som "New client wants access". |
 | `RelayLog` | relä → klient | händelser: enroll, misslyckade inloggningar, sessioner, online/offline, uppdateringar |
-| `Login` / roller | klient → relä | `ClientCert` har `role: Admin | Helper`. Reläet svarar `Forbidden` om en Helper skickar adminmeddelanden (AcceptClient, AcceptHost, Block, Unblock, PublishRevocations, FetchLog). |
+| `Login` / roller | klient → relä | `ClientCert` har `role` (Admin eller Helper). Reläet svarar `Forbidden` om en Helper skickar adminmeddelanden (AcceptClient, AcceptHost, Block, Unblock, PublishRevocations, FetchLog). |
 | `AcceptClient` | klient → relä | certifikat för en ny klient, signerat med rotnyckeln lokalt |
 | `Block` / `Unblock` | klient → relä | klientnyckel eller IP |
 | `AcceptHost` | klient → relä | godkänn en väntande host så att den syns i adressboken |
