@@ -2,6 +2,24 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Bygget: ett repo, Tauri, release-artefakter
+- **Område:** Arkitektur / drift
+- **Beslut:**
+  1. Ett GitHub-repo med ett Cargo-workspace enligt [structure.md](structure.md) (proto, relay, host, client, admin). Inga separata repon och ingen kombinerad host- och klient-exe.
+  2. GitHub Actions bygger på taggade releaser:
+     - `host.exe` med installer
+     - `client.exe`
+     - reläet som Docker-image på `ghcr.io/<owner>/voiddesk-relay` (versionstagg + `latest`)
+     - `relay.exe` (samma crate byggd för Windows)
+  3. `relay.exe` är bara för test och LAN, eftersom härdningen bara gäller i containern. Därför får relay-craten inte ha Linux-specifika beroenden.
+  4. `voiddesk-admin` byggs bara lokalt och kommer aldrig med i publika releaser.
+  5. GUI: Tauri för både host och klient, med HTML/CSS enligt mockup2. Video visas via canvas + WebCodecs.
+  6. Byggordning: proto → relay (+ Dockerfile, CI för image och relay.exe) → host core → klient core → Tauri-UI. Efter varje del görs en product check.
+- **Varför:** Robins beslut, förmedlat av designsessionen. Tauri gör det enkelt att matcha mockupen exakt.
+- **Ersätter:** öppna frågan om GUI-ramverk (egui rekommenderades tidigare).
+- **Öppet:** repo-namn, ägare för ghcr och publikt/privat. Det behövs när CI sätts upp.
+- **Nivå:** TEST
+
 ## 2026-11-23 – Delning på som standard (systemljud och senast aktiv)
 - **Område:** Host / integritet
 - **Beslut:** Under Settings › Sharing på hosten är både "Share system audio" och "Show when I was last active" **på** som standard. Kryssrutan "Hear system audio" i förfrågan är därför ikryssad som standard, men användaren kan kryssa ur den vid varje förfrågan.

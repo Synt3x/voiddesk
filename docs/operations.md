@@ -2,6 +2,16 @@
 
 ## Reläet
 
+### Release-artefakter (GitHub Actions, på taggad release)
+| Artefakt | Till vad |
+|---|---|
+| `host.exe` + installer | Familjens datorer |
+| `client.exe` | Robins dator |
+| `ghcr.io/<owner>/voiddesk-relay:<version>` och `:latest` | Servern: `docker compose pull && docker compose up -d` med `deploy/docker-compose.yml` |
+| `relay.exe` | **Bara för test eller LAN.** Härdningen i security.md (icke-root, skrivskyddat filsystem, `cap_drop`, Docker secrets) gäller bara i containern. Kör inte `relay.exe` mot internet. |
+
+`voiddesk-admin` byggs **bara lokalt** och läggs aldrig i publika releaser, eftersom den hanterar rotnyckeln.
+
 - Körs med `docker compose -f deploy/docker-compose.yml up -d` på en server med publik IP. Ett domännamn behövs inte.
 - Port **51981** (TCP och UDP) måste vara öppen i serverns brandvägg.
 - Första starten skapar reläets nyckel i volymen `relay-data` och skriver ut dess fingeravtryck. Fingeravtrycket bakas in i host-installern och anges i klienten.

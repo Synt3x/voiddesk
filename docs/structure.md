@@ -7,14 +7,15 @@ voiddesk/
   Cargo.toml              # workspace
   crates/
     proto/                # meddelandetyper, ramning, Noise/PAKE-hjälp
-    relay/                # reläservern (Linux, Docker)
-    host/                 # Windows-tjänst + agent (+ installer)
-    client/               # operatörsprogrammet
+    relay/                # reläservern (Docker på Linux; byggs även som relay.exe för test/LAN)
+    host/                 # Windows-tjänst + agent (+ installer), Tauri-UI
+    client/               # operatörsprogrammet, Tauri-UI
     admin/                # voiddesk-admin: rotnyckel, signering, uppladdning
   deploy/
     Dockerfile            # bygger relay i flera steg, liten slutbild
     docker-compose.yml    # relay på port 51981, härdad (se security.md), volymer för data och releaser
     secrets/              # data_key, checkas aldrig in
+  .github/workflows/       # CI: test på varje push, release-artefakter på taggar
   docs/                   # se README
   .env.example            # alla miljövariabler för reläet, utan värden
 ```
