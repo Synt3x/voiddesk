@@ -22,7 +22,7 @@ All trafik mellan klient och host är **end-to-end-krypterad**. Reläet ser aldr
 | [docs/operations.md](docs/operations.md) | Drift av reläet, releaser, backup, loggar |
 | [docs/roadmap.md](docs/roadmap.md) | MVP, senare funktioner, öppna frågor, risker |
 
-Mockup (privat länk, sidan "VoidDesk (Glow)"): https://claude.ai/artifact/VrDW8RdwZjmfXGuQVy1yGW
+Design: se [mockup/](mockup/README.md) (live: https://claude.ai/artifact/PfRQouhgVvcopCeQ4baJgi). Äldre designförslag: https://claude.ai/artifact/VrDW8RdwZjmfXGuQVy1yGW
 
 ## Kom igång
 
@@ -35,4 +35,4 @@ docker compose -f deploy/docker-compose.yml up -d   # kör reläet
 
 ## Språk
 
-Gränssnittet är på **engelska** och använder designen Glow (se mockupen). Dokumentationen är på svenska.
+Gränssnittet är på **engelska** och följer designen i mockup/. Dokumentationen är på svenska.

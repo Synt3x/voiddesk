@@ -13,13 +13,14 @@ Grund:
 - [ ] Integritet: samtycke vid installation (delning av aktivitet), "Clear history" på hosten
 - [ ] Engångslösenord, klienter via ID, "Ask to be added"
 - [ ] Signerade host-uppdateringar via GitHub Releases (reläet meddelar bara)
-- [ ] Kvalitetslägen (Auto / Speed / Balanced / Quality, 30/60 fps)
+- [ ] Kvalitet: Optimize for Speed / Balanced / Quality, frame rate 15 / 30 / 60 / Auto, statuspill med hastighetsgraf
 
 Valda tillägg:
 - [ ] Urklipp och filöverföring
 - [ ] Flera skärmar
 - [ ] Omstart + automatisk återanslutning (även till inloggningsskärmen)
-- [ ] Chatt och sessionslogg på hosten
+- [ ] Sessionslogg (ingen chatt)
+- [ ] Systemljud (om det inte försenar MVP)
 - [ ] Systeminfo i listan (Windows-version, disk, uptime, väntande uppdateringar)
 - [ ] Endast titta (view-only)
 - [ ] Fjärrterminal (PowerShell utan skärmbild), av tills admin slår på den

@@ -2,6 +2,20 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Ny design: platt och färgstark (ersätter "Glow överallt")
+- **Område:** GUI / funktioner
+- **Beslut:** Designen i [mockup/](../mockup/README.md) (live: https://claude.ai/artifact/PfRQouhgVvcopCeQ4baJgi) är referensen.
+  - **Utseende:** ljus bakgrund `#F4F3EF`, vita kort med tunn kant `#E3E1DA`, text `#16133A`, primär `#3B4CFF`, gul `#FFC21A` för huvudhandlingen, och rosa, orange, lila och grönt som tonade taggar och ikonrutor. Sessionsfönstret är mörkt (`#16133A`). Typsnitt: Bricolage Grotesque för rubriker, Inter för brödtext och JetBrains Mono för ID:n, nycklar och siffror. "beam" i mockupen är bara en platshållare, produkten heter VoidDesk.
+  - **Host, hem:** ID på en rad med kopiera, engångslösenord med kopiera och förnya, samt "Ask before control". "Unattended access" visar listan över tillåtna klientnycklar (enhetsnamn + SHA256-fingeravtryck, ta bort) och "Add key". Det motsvarar Trusted + Direct per klient och kräver fortfarande admin. Inställningen är låst under en session.
+  - **Host, inkommande förfrågan:** "See my screen" är alltid ikryssad och märkt Required. Valbara: styra mus och tangentbord, skicka och ta emot filer, höra systemljud. Decline/Accept med nedräkning. Ingen förvald knapp och 1 s fördröjning (som tidigare).
+  - **Klient:** en kolumn med New connection (partner-ID + Connect), My computers (kompakt lista med online-prick) och My access key (fingeravtryck + kopiera). Toppflikar: Computers / Files / Settings, plus My ID.
+  - **Session:** ingen chatt. En statuspill (Mbit/s | ms | fps | läge) fälls ut till en hastighetsgraf, Frame rate 15 / 30 / 60 / Auto och Optimize for Speed / Balanced / Quality. Ikonknappar med tooltip för filer, Ctrl+Alt+Del och helskärm. "Monitor 1" och "End session" har text.
+- **Behålls från tidigare beslut och ska in i den nya designen:** anteckningar per dator (lokalt, krypterade), "senast aktiv", Relay log, Settings › Clients (Password + accept / Approve login / Direct / Blocked), "Ask to be added", host-bannern med Disconnect, "Terminal off", codec i sessionsstatistiken, möjligheten att stänga av delning av aktivitet.
+- **Ersätter:** "Glow överallt", chatt i sessionen, och 30/60 fps (nu 15/30/60/Auto).
+- **Säkerhetsregel som gäller oavsett "Ask before control":** en klient som hosten inte har lagt till kräver alltid ID + lösenord + godkännande. "Ask before control" påverkar bara betrodda klienter (Approve login eller Direct).
+- **Nytt:** systemljud. Det kommer med i MVP om det inte försenar skärmbild och input, annars senare.
+- **Nivå:** TEST
+
 ## 2026-11-23 – Anteckningar per dator, datorlistan som lista
 - **Område:** Klient / integritet
 - **Beslut:** Datorerna visas som en lista (namn, senast aktiv, ID, åtkomst), utan runda ikoner. Offline-datorer visas nedtonade. Varje dator kan ha en anteckning, som redigeras i fältet under knapparna och visas i listan efter "senast aktiv". Anteckningar sparas **bara lokalt i klienten**, krypterade med klientnyckelns lösenord, och skickas aldrig till reläet.
@@ -9,7 +23,7 @@ Nyast först. En post per beslut.
 - **Notera:** Skriv aldrig lösenord i anteckningar. Fältets exempeltext visar vad som passar.
 - **Nivå:** TEST
 
-## 2026-11-23 – Glow överallt
+## 2026-11-23 – Glow överallt (ersatt av "Ny design: platt och färgstark")
 - **Område:** GUI
 - **Beslut:** Även klientens huvudfönster använder Glow. Hela produkten (klient, session och host) har samma utseende: violett glas, rundade kort, orange glödande primärknappar och turkos för online/OK. Blackout används inte längre i VoidDesk. Mockupens sida "VoidDesk (Glow)" är referensen.
 - **Ersätter:** "Design: Blackout på klienten, Glow på hosten".

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beam Host — Incoming Request</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3B4CFF}a:hover{color:#16133A}
+.ck{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:6px;border:2px solid #B9B5CC;background:#FFFFFF;margin:0;cursor:pointer;flex-shrink:0;display:grid;place-items:center}
+.ck:checked{background:#3B4CFF;border-color:#3B4CFF}
+.ck:checked::after{content:"";width:9px;height:5px;border-left:2.5px solid #FFFFFF;border-bottom:2.5px solid #FFFFFF;transform:rotate(-45deg) translate(1px,-1px)}
+.ck:disabled{background:#D6D3E3;border-color:#D6D3E3;cursor:not-allowed}
+.ck:disabled::after{border-color:#6E6A85}
+</style>
+</helmet>
+<div style="width: 480px; height: 720px; box-sizing: border-box; background: #F4F3EF; font-family: Inter, sans-serif; color: #16133A; display: flex; flex-direction: column; overflow: hidden;">
+
+  <!-- title bar -->
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: #FFFFFF; border-bottom: 1px solid #E3E1DA;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <div style="display: flex; gap: 2px; align-items: flex-end;" aria-hidden="true">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #FF7A1A; display: block;"></span>
+        <span style="width: 9px; height: 13px; background: #FFC21A; display: block;"></span>
+        <span style="width: 9px; height: 17px; border-radius: 5px 5px 0 0; background: #3B4CFF; display: block;"></span>
+      </div>
+      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 19px;">beam</span>
+    </div>
+    <span style="font-size: 13px; color: #A3215A; background: #FFE0EC; padding: 5px 10px; border-radius: 8px; font-weight: 600;">Auto-declines in <span style="font-family: 'JetBrains Mono', monospace;">0:24</span></span>
+  </div>
+
+  <!-- caller -->
+  <div style="margin: 18px 18px 0; background: #FF5FA2; border-radius: 16px; padding: 26px 22px; display: flex; align-items: center; gap: 18px; position: relative; overflow: hidden;">
+    <span aria-hidden="true" style="position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; background: #FF8DBE;"></span>
+    <div style="position: relative; width: 72px; height: 72px; border-radius: 18px; background: #16133A; display: grid; place-items: center; flex-shrink: 0;">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+    </div>
+    <div style="position: relative; min-width: 0;">
+      <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase;">Incoming connection</div>
+      <h1 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.05;">STUDIO-PC wants to connect</h1>
+      <div style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; white-space: nowrap;">ID 771 204 538</div>
+    </div>
+  </div>
+
+  <!-- permissions -->
+  <div style="margin: 14px 18px 0; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 4px 18px;">
+    <div style="font-size: 12px; font-weight: 600; color: #5B5873; letter-spacing: 0.4px; text-transform: uppercase; padding: 12px 0 4px;">Allow them to</div>
+    <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-bottom: 1px solid #ECEAE4; color: #6E6A85;">
+      <span style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px;">
+        See my screen
+        <span style="font-size: 11px; font-weight: 600; color: #5B5873; background: #ECEAF2; padding: 2px 7px; border-radius: 6px;">Required</span>
+      </span>
+      <input type="checkbox" class="ck" checked disabled>
+    </label>
+    <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-bottom: 1px solid #ECEAE4; font-weight: 600; font-size: 14px; cursor: pointer;">
+      Control mouse &amp; keyboard <input type="checkbox" class="ck" checked>
+    </label>
+    <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-bottom: 1px solid #ECEAE4; font-weight: 600; font-size: 14px; cursor: pointer;">
+      Send &amp; receive files <input type="checkbox" class="ck">
+    </label>
+    <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; font-weight: 600; font-size: 14px; cursor: pointer;">
+      Hear system audio <input type="checkbox" class="ck">
+    </label>
+  </div>
+
+  <!-- actions -->
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 18px; margin-top: auto; background: #FFFFFF; border-top: 1px solid #E3E1DA;">
+    <button style="height: 48px; border: 1px solid #D6D3E3; border-radius: 12px; background: #FFFFFF; color: #16133A; font: 600 15px Inter, sans-serif; cursor: pointer;">Decline</button>
+    <button style="height: 48px; border: 0; border-radius: 12px; background: #3B4CFF; color: #FFFFFF; font: 600 15px Inter, sans-serif; cursor: pointer;">Accept</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":720}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

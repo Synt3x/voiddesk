@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Beam Host — Ready</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3B4CFF}a:hover{color:#16133A}
+.sw{appearance:none;-webkit-appearance:none;width:44px;height:26px;border-radius:999px;background:#D6D3E3;position:relative;margin:0;cursor:pointer;flex-shrink:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(22,19,58,.25);transition:left .15s}
+.sw:checked{background:#3B4CFF}
+.sw:checked::after{left:21px}
+.sw:disabled{background:#ECEAF2;cursor:not-allowed}
+.sw:disabled::after{background:#F8F7FB;box-shadow:none}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid #E3E1DA;background:#FFFFFF;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.ib:hover{background:#F4F3EF}
+</style>
+</helmet>
+<div style="width: 480px; height: 720px; box-sizing: border-box; background: #F4F3EF; font-family: Inter, sans-serif; color: #16133A; display: flex; flex-direction: column; overflow: hidden;">
+
+  <!-- title bar -->
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: #FFFFFF; border-bottom: 1px solid #E3E1DA;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <div style="display: flex; gap: 2px; align-items: flex-end;" aria-hidden="true">
+        <span style="width: 9px; height: 9px; border-radius: 50%; background: #FF7A1A; display: block;"></span>
+        <span style="width: 9px; height: 13px; background: #FFC21A; display: block;"></span>
+        <span style="width: 9px; height: 17px; border-radius: 5px 5px 0 0; background: #3B4CFF; display: block;"></span>
+      </div>
+      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 19px;">beam</span>
+      <span style="font-size: 11px; font-weight: 600; color: #4B3AA8; background: #ECE6FF; padding: 3px 8px; border-radius: 6px;">Host</span>
+    </div>
+    <div style="display: flex; gap: 4px;">
+      <button aria-label="Minimize" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; display: grid; place-items: center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B5873" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+      </button>
+      <button aria-label="Close" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; display: grid; place-items: center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B5873" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px; padding: 18px; flex-grow: 1;">
+
+    <!-- status -->
+    <div style="display: flex; align-items: center; gap: 10px; background: #DDF5EC; color: #0E6B4A; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 14px;">
+      <span style="width: 8px; height: 8px; border-radius: 50%; background: #22A877; box-shadow: 0 0 0 4px #BDEBD9;" aria-hidden="true"></span>
+      Ready for connections
+    </div>
+
+    <!-- ID -->
+    <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 18px 18px 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+      <div style="min-width: 0;">
+        <div style="font-size: 12px; font-weight: 600; color: #5B5873; letter-spacing: 0.4px; text-transform: uppercase;">Your ID</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 34px; letter-spacing: -0.5px; margin-top: 4px; white-space: nowrap; color: #3B4CFF;">482 913 077</div>
+      </div>
+      <button class="ib" aria-label="Copy ID">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16133A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+      </button>
+    </div>
+
+    <!-- password -->
+    <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 16px 18px 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+      <div>
+        <div style="font-size: 12px; font-weight: 600; color: #5B5873; letter-spacing: 0.4px; text-transform: uppercase;">One-time password</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 22px; margin-top: 4px; white-space: nowrap;">k7Qx9m</div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="ib" aria-label="Copy password">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16133A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>
+        </button>
+        <button class="ib" aria-label="New password">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16133A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- access -->
+    <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 4px 18px 4px 20px;">
+      <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; border-bottom: 1px solid #ECEAE4; cursor: pointer;">
+        <span>
+          <span style="display: block; font-weight: 600; font-size: 14px;">Ask before control</span>
+          <span style="display: block; font-size: 13px; color: #5B5873; margin-top: 2px;">Confirm every incoming session</span>
+        </span>
+        <input type="checkbox" class="sw" checked>
+      </label>
+      <div style="padding: 12px 0 14px; display: flex; flex-direction: column; gap: 10px;">
+        <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;">
+          <span>
+            <span style="display: block; font-weight: 600; font-size: 14px;">Unattended access</span>
+            <span style="display: block; font-size: 13px; color: #5B5873; margin-top: 2px;">Only these keys can connect without asking</span>
+          </span>
+          <input type="checkbox" class="sw" checked>
+        </label>
+        <div style="background: #F4F3EF; border-radius: 10px; padding: 2px 4px 2px 12px;">
+          <div style="display: flex; align-items: center; gap: 10px; min-height: 40px; border-bottom: 1px solid #E3E1DA;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B4CFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>
+            <span style="flex-grow: 1; min-width: 0;">
+              <span style="display: block; font-size: 13px; font-weight: 600;">WORK-LAPTOP</span>
+              <span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B5873; white-space: nowrap;">SHA256:9f3a·e81c·4b70·c21e</span>
+            </span>
+            <button aria-label="Remove WORK-LAPTOP key" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; display: grid; place-items: center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B5873" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; min-height: 40px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3B4CFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>
+            <span style="flex-grow: 1; min-width: 0;">
+              <span style="display: block; font-size: 13px; font-weight: 600;">HOME-DESKTOP</span>
+              <span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B5873; white-space: nowrap;">SHA256:27bd·0f94·a6e3·58d1</span>
+            </span>
+            <button aria-label="Remove HOME-DESKTOP key" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; display: grid; place-items: center;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B5873" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+        </div>
+        <button style="align-self: flex-start; height: 36px; padding: 0 12px; border: 1px solid #D6D3E3; border-radius: 9px; background: #FFFFFF; color: #16133A; font: 600 13px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add key
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: #FFFFFF; border-top: 1px solid #E3E1DA; font-size: 13px; color: #5B5873;">
+    <span style="display: flex; align-items: center; gap: 8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      End-to-end encrypted
+    </span>
+    <a href="#" style="font-weight: 600;">Settings</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":720}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
