@@ -59,7 +59,13 @@ a{color:#FFC21A}a:hover{color:#FFFFFF}
     <label class="pr">Hear system audio <input type="checkbox" class="ck" checked></label>
   </div>
 
-  <div style="margin: 10px 16px 0; font-size: 12px; color: #B7B3D6;">Not someone you know? Decline, then block them under Settings.</div>
+  <div style="margin: 10px 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: #B7B3D6;">
+    <span>Not someone you know?</span>
+    <button style="min-height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #FF8DBE; font: 600 12px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+      Block this client
+    </button>
+  </div>
 
   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px; margin-top: auto; background: #221E4A; border-top: 1px solid #38336B;">
     <button style="height: 46px; border: 1px solid #4A4580; border-radius: 12px; background: #221E4A; color: #FFFFFF; font: 600 15px Inter, sans-serif; cursor: pointer;">Decline</button>
