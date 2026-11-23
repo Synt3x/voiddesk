@@ -13,8 +13,7 @@ voiddesk/
     admin/                # voiddesk-admin: rotnyckel, signering, uppladdning
   deploy/
     Dockerfile            # bygger relay i flera steg, liten slutbild
-    docker-compose.yml    # relay + caddy, volymer för data och releaser
-    Caddyfile             # TLS (Let's Encrypt) och proxy till relay
+    docker-compose.yml    # relay på port 51981, volymer för data och releaser
   docs/                   # se README
   .env.example            # alla miljövariabler för reläet, utan värden
 ```

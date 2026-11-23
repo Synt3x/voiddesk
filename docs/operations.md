@@ -2,15 +2,17 @@
 
 ## Reläet
 
-- Körs med `docker compose -f deploy/docker-compose.yml up -d` på en server med publik IP och ett domännamn.
-- Caddy sköter TLS-certifikat automatiskt (Let's Encrypt). Port 443 (TCP och UDP för QUIC) måste vara öppen.
+- Körs med `docker compose -f deploy/docker-compose.yml up -d` på en server med publik IP. Ett domännamn behövs inte.
+- Port **51981** (TCP och UDP) måste vara öppen i serverns brandvägg.
+- Första starten skapar reläets nyckel i volymen `relay-data` och skriver ut dess fingeravtryck. Fingeravtrycket bakas in i host-installern och anges i klienten.
+- Byter du server: flytta volymen `relay-data` så att nyckeln följer med. Annars måste alla hostar få en ny installation.
 - Konfiguration via miljövariabler, se `.env.example`. `.env` checkas aldrig in.
 
 ### Data och backup
 
 | Vad | Var | Backup |
 |---|---|---|
-| Databas (hostar, operatörer, TOTP-hemligheter, närvaro) | volym `relay-data` (SQLite) | Daglig kopia med `sqlite3 .backup`, spara utanför servern |
+| Databas (hostar, operatörer, TOTP-hemligheter, närvaro, historik, spärrlista) + relänyckel | volym `relay-data` (SQLite) | Daglig kopia med `sqlite3 .backup`, spara utanför servern |
 | Host-releaser | volym `relay-releases` | Kan återskapas från Robins signerade byggen |
 
 Återställning: stoppa reläet, lägg tillbaka databasfilen, starta. Hostarna återansluter själva.

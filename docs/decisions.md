@@ -2,6 +2,36 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Kompakta fönster
+- **Område:** GUI
+- **Beslut:** Klientens huvudfönster är litet (cirka 760×600) med flikarna Computers, Relay log och Settings. Vald dator fälls ut i listan i stället för en sidopanel. Sessionsfönstret får vara stort. Hostens fönster (cirka 520×600) har flikarna Home, History och Settings, och inställningarna är grupperade. Chatten i sessionen slås av och på med en knapp.
+- **Varför:** Robins återkoppling på första mockupen: fönstren var för stora.
+- **Nivå:** TEST
+
+## 2026-11-23 – Reläets historik: Accept / Block
+- **Område:** Relä / säkerhet
+- **Beslut:** Reläet loggar händelser (ny klient vill ha åtkomst, misslyckade inloggningar, sessioner, online/offline, uppdateringar). Loggen visas i klientens flik Relay log. **Accept** på en ny klient signerar den med rotnyckeln lokalt på Robins dator. **Block** spärrar en klientnyckel eller IP-adress på reläet.
+- **Varför:** Robin vill kunna godkänna eller spärra direkt från historiken.
+- **Nivå:** TEST
+
+## 2026-11-23 – Relä nås via IP/värdnamn och port 51981
+- **Område:** Drift / säkerhet
+- **Beslut:** Klient och host ställs in med reläets IP eller värdnamn och port, där 51981 är standard (TCP + UDP). Reläet sköter TLS själv med ett eget certifikat vars nyckel låses fast (pinnas) i klient och host vid installation. Caddy/Let's Encrypt behövs inte. Bara admin kan ändra reläadressen på en host.
+- **Varför:** Robin vill ange IP direkt. Let's Encrypt kräver normalt ett domännamn, och en fastlåst nyckel är lika säker utan beroende av en certifikatutfärdare.
+- **Nivå:** TEST
+
+## 2026-11-23 – Åtkomst styrs per klient (ersätter "Tre åtkomstlägen")
+- **Område:** Säkerhet / host
+- **Beslut:**
+  - En klient som hosten **inte** litar på kräver alltid **ID + lösenord + godkännande**. Det går inte att ändra.
+  - I hostens flik History visas alla klienter som försökt ansluta. Där finns **Block** och **Trust**.
+  - En betrodd klient ställs in på **Approve login** (användaren klickar Allow, inget lösenord) eller **Direct** (inget godkännande).
+  - **Block** kan alla användare göra. **Trust**, **Unblock** och byte till Direct kräver administratör.
+  - Banner med Disconnect visas alltid under en session.
+- **Varför:** Robins förtydligande. Ingen ska kunna komma in utan lösenord innan hosten uttryckligen har litat på klienten.
+- **Invändning:** Claude föreslog att bara åtgärder som *minskar* åtkomst (Block) ska gå utan admin, så att en annan användare på datorn inte kan ge sig själv direktåtkomst. Inkluderat i beslutet.
+- **Nivå:** TEST
+
 ## 2026-11-23 – Kvalitetslägen för bildströmmen
 - **Område:** Klient / host / prestanda
 - **Beslut:** Lägena Auto (anpassar sig efter nätet), Speed, Balanced och Quality, plus val av 30/60 fps. Klienten visar latens, faktisk fps, bitrate och codec under bilden.
@@ -42,7 +72,7 @@ Nyast först. En post per beslut.
 - **Beslut:** Robin laddar upp signerade host-versioner till reläet. Hostarna kontrollerar signaturen och uppdaterar sig själva (ingen nedgradering). Reläet har en nedladdningssida för nya användare. Klienten distribueras inte via reläet.
 - **Nivå:** TEST
 
-## 2026-11-23 – Tre åtkomstlägen på hosten
+## 2026-11-23 – Tre åtkomstlägen på hosten (ersatt, se "Åtkomst styrs per klient")
 - **Område:** Säkerhet / host
 - **Beslut:**
   1. **ID + lösenord + godkänn** – standard.

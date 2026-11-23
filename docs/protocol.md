@@ -19,6 +19,10 @@ Delade typer ligger i `crates/proto`. Serialisering: `postcard` (kompakt, serde)
 | `HostList` | relä → klient | per host: ID, online, `last_seen`, `active_bucket`, version, systeminfo |
 | `PresenceChanged` | relä → klient | push när en host går online/offline |
 | `Connect` | klient → relä | host-ID, önskat sessionsslag (control / view / terminal) |
+| `Enroll` | ny klient → relä | publik nyckel, enhetsnamn. Hamnar i reläets historik som "New client wants access". |
+| `RelayLog` | relä → klient | händelser: enroll, misslyckade inloggningar, sessioner, online/offline, uppdateringar |
+| `AcceptClient` | klient → relä | certifikat för en ny klient, signerat med rotnyckeln lokalt |
+| `Block` / `Unblock` | klient → relä | klientnyckel eller IP |
 
 ## Klient ↔ host (inuti Noise, reläet ser bara krypterade ramar)
 
@@ -26,7 +30,7 @@ Kanaler (multiplexade): `control`, `video`, `input`, `clipboard`, `files`, `chat
 
 | Meddelande | Kanal | Innehåll |
 |---|---|---|
-| `Auth` | control | PAKE-meddelanden (läge 1) |
+| `Auth` | control | PAKE-meddelanden (när klienten inte är betrodd) |
 | `Approval` | control | väntar / godkänd (control eller view-only) / nekad / timeout |
 | `StreamConfig` | control | läge, fps, max bitrate, vald skärm |
 | `VideoFrame` | video | codec, nyckelbild ja/nej, data |

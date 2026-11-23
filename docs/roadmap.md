@@ -34,7 +34,7 @@ Valda tillägg:
 - **GUI-ramverk** för klient och host-UI: egui (snabbt att bygga, ritar video direkt i GPU), Slint (snyggare inbyggda kontroller) eller Tauri (webbteknik, enklast att matcha Blackout-designen exakt).
 - **Transport**: QUIC med WebSocket-reserv (rekommenderat för realtid) eller bara WebSocket i första versionen.
 - **Kodsignering** av host-installern (Authenticode). Utan det varnar SmartScreen och Defender kan flagga programmet.
-- **Server** för reläet: var ska det köras och vilket domännamn?
+- **Server** för reläet: vilken maskin och IP? (port 51981 bestämd)
 - **Installation**: MSI eller egen exe-installer? Ska relä-adressen och rotnyckelns publika del bakas in vid bygget?
 
 ## Risker

@@ -5,12 +5,13 @@
         └──────────── Noise-session, end-to-end ────────────┘
 ```
 
-Både klient och host ansluter **utåt** till reläet (port 443). Användaren behöver aldrig öppna portar.
+Både klient och host ansluter **utåt** till reläet på dess IP/värdnamn och port (standard **51981**, TCP + UDP). Användaren behöver aldrig öppna portar. Det är bara reläets server som behöver ha port 51981 öppen.
 
 ## Komponenter
 
 ### Relä (`crates/relay`)
-- Rust, tokio. Körs i Docker bakom en TLS-terminering (Caddy med Let's Encrypt).
+- Rust, tokio. Körs i Docker och lyssnar på port 51981. TLS sköts av reläet självt (rustls) med en egen nyckel som klient och host har låst fast (pinnat) vid installation. Det fungerar med ren IP-adress, utan domännamn.
+- **Historik**: loggar nya klienter som vill ha åtkomst, misslyckade inloggningar, sessioner, online/offline och uppdateringar. Visas i klientens flik Relay log med **Accept** (signera klienten med rotnyckeln lokalt hos Robin och ladda upp certifikatet) och **Block** (spärra klientnyckel eller IP).
 - Ansvar:
   - Registrera hostar (host-ID ↔ hostens publika nyckel).
   - Närvaro: online/offline, `last_seen`, grov `last_active` (om användaren tillåter).
@@ -46,26 +47,36 @@ Både klient och host ansluter **utåt** till reläet (port 443). Användaren be
 | Rotnyckel (Ed25519) | Offline hos Robin | Signerar klientcertifikat och host-releaser. Dess publika del är inbyggd i hosten och reläet. |
 | Klientnyckel (X25519/Ed25519) | Robins dator, lösenordsskyddad | Identitet i Noise-sessionen och mot reläet. |
 | Hostnyckel (X25519/Ed25519) | Hosten, skapas vid installation | Identitet mot reläet och i Noise-sessionen. Klienten låser fast nyckeln första gången. |
-| TLS-certifikat | Reläet (Caddy) | Transportkryptering till reläet. |
+| Relänyckel (TLS) | Reläet, Docker-volym | Transportkryptering. Dess fingeravtryck låses fast i klient och host. |
 
-## Åtkomstlägen (på hosten)
+## Åtkomst per klient (på hosten)
 
-| Läge | Krav för att ansluta |
+Hosten håller en lista över klienter (identifierade av sin nyckel) med status:
+
+| Status | Krav för att ansluta |
 |---|---|
-| 1. ID + lösenord + godkänn | Signerad klient + rätt lösenord (PAKE) + användaren klickar Allow |
-| 2. Godkänn | Signerad klient + användaren klickar Allow |
-| 3. Direkt | Signerad klient **och** klientens nyckel finns i hostens lista över betrodda klienter |
+| Okänd (standard) | Signerad klient + ID + rätt lösenord (PAKE) + användaren klickar Allow |
+| Trusted · Approve login | Signerad klient + användaren klickar Allow |
+| Trusted · Direct | Signerad klient, inget godkännande |
+| Blocked | Nekas direkt, ingen ruta visas |
+
+Hostens flik **History** visar varje klient med senaste händelse och knapparna **Block** / **Trust**. En betrodd klient växlar mellan Approve login och Direct.
+
+| Åtgärd | Vem får |
+|---|---|
+| Block, Deny, Disconnect | Alla användare på datorn |
+| Trust, Unblock, byta till Direct, ta bort betrodd | Bara administratör |
+| Fast lösenord, reläadress, autostart | Bara administratör |
 
 Gäller alltid:
 - Banner med namn, tid och **Disconnect** så länge en session pågår. Ram runt skärmen.
-- Godkännanderutan nekar automatiskt efter 30 s.
-- Bara administratör på datorn kan byta läge, sätta fast lösenord eller ta bort betrodda klienter.
-- Sessionslogg på hosten (vem, när, hur länge, typ av session).
+- Godkännanderutan nekar automatiskt efter 30 s och har länken "Block this client".
+- Det går aldrig att ändra hostens åtkomst från klienten.
 
 ## Kryptering
 
-1. Klient ↔ relä och host ↔ relä: TLS 1.3.
-2. Klient ↔ host: Noise `XX` (crate `snow`) med båda sidors statiska nycklar. I läge 1 körs dessutom en PAKE (SPAKE2) bunden till Noise-handskakningens hash. Lösenordet lämnar aldrig datorn.
+1. Klient ↔ relä och host ↔ relä: TLS 1.3 med fastlåst (pinnad) relänyckel.
+2. Klient ↔ host: Noise `XX` (crate `snow`) med båda sidors statiska nycklar. För okända klienter körs dessutom en PAKE (SPAKE2) bunden till Noise-handskakningens hash. Lösenordet lämnar aldrig datorn.
 3. Reläet ser bara: vem som pratar med vem, när och hur mycket data.
 
 ## Bildström
