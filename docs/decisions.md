@@ -8,7 +8,7 @@ Nyast först. En post per beslut.
   - Licensen är GPL-3.0 (`LICENSE`, `license = "GPL-3.0-only"` i workspace). Claude valde "only" i stället för "or-later": det ger inga automatiska rättigheter under framtida GPL-versioner. Robin kan byta till "or-later" om han vill.
   - Repot heter `voiddesk` och ligger på Robins personliga GitHub-konto: `github.com/<login>/voiddesk` och `ghcr.io/<login>/voiddesk-relay`. Det är publikt (se "Ett publikt repo").
   - Repot skapas och pushas inte förrän Robin uttryckligen sagt ja.
-- **Öppet:** Robins GitHub-användarnamn (`gh` är inte installerat här).
+- **Repo:** `https://github.com/Synt3x/voiddesk`, relä-image `ghcr.io/synt3x/voiddesk-relay` (ghcr kräver gemener). Remote och push först efter Robins ja.
 - **Nivå:** TEST
 
 ## 2026-11-23 – "Vibe-coded" står i README

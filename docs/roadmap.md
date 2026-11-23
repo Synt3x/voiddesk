@@ -42,7 +42,7 @@ Valda tillägg:
 
 - **Transport**: QUIC med WebSocket-reserv (rekommenderat för realtid) eller bara WebSocket i första versionen.
 - **Kodsignering** (Authenticode): rekommenderas längre fram så att SmartScreen slutar varna. Installern kommer från GitHub (beslutat).
-- **GitHub-användarnamn**: repot heter `voiddesk` på Robins personliga konto, men inloggningsnamnet saknas (ersätter `OWNER` i `Cargo.toml` och `<owner>` i docs). Repot skapas och pushas först när Robin sagt ja.
+- **Push till GitHub**: repot är `github.com/Synt3x/voiddesk` (relä-image `ghcr.io/synt3x/voiddesk-relay`). Remote läggs till och pushas först när Robin sagt ja.
 - **Server** för reläet: vilken maskin och IP? (port 51981 bestämd)
 - **Installation**: MSI eller egen exe-installer? Ska relä-adressen och rotnyckelns publika del bakas in vid bygget?
 

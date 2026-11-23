@@ -35,7 +35,7 @@ docker compose -f deploy/docker-compose.yml up -d   # kör reläet
 
 ## Licens
 
-GPL-3.0 (bara version 3), se [LICENSE](LICENSE).
+GPL-3.0 (bara version 3), se [LICENSE](LICENSE). Källkod: https://github.com/Synt3x/voiddesk
 
 ## Språk
 

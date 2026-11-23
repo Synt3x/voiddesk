@@ -8,7 +8,7 @@
 | `VoidDesk-Host-Setup.exe` (NSIS, Tauri) | Familjens datorer |
 | `client.exe` | Robins dator |
 | `manifest.json` (rotsignerat, se nedan) | Hostarnas uppdateringskontroll |
-| `ghcr.io/<owner>/voiddesk-relay:<version>` och `:latest` (**publik** image) | Servern: `docker compose pull && docker compose up -d` med `deploy/docker-compose.yml`. Ingen `docker login` behövs. |
+| `ghcr.io/synt3x/voiddesk-relay:<version>` och `:latest` (**publik** image) | Servern: `docker compose pull && docker compose up -d` med `deploy/docker-compose.yml`. Ingen `docker login` behövs. |
 | `relay.exe` | **Bara för test eller LAN.** Härdningen i security.md (icke-root, skrivskyddat filsystem, `cap_drop`, Docker secrets) gäller bara i containern. Kör inte `relay.exe` mot internet. |
 
 `voiddesk-admin` byggs **bara lokalt** och läggs aldrig i publika releaser, eftersom den hanterar rotnyckeln.
