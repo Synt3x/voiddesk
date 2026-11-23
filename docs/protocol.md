@@ -1,0 +1,39 @@
+# Protokoll (utkast)
+
+Delade typer ligger i `crates/proto`. Serialisering: `postcard` (kompakt, serde). Allt versioneras med ett `proto_version`-fält i handskakningen.
+
+## Host ↔ relä (kontrollkanal)
+
+| Meddelande | Riktning | Innehåll |
+|---|---|---|
+| `HostHello` | host → relä | host-ID, publik nyckel, signatur över utmaning, host-version |
+| `Presence` | host → relä | varje minut: `active_bucket` (now / <5 min / <1 h / >1 h / hidden) |
+| `SessionOffer` | relä → host | en klient vill ansluta: klientcertifikat, sessions-ID |
+| `UpdateAvailable` | relä → host | version, sha256, signatur, nedladdnings-URL |
+
+## Klient ↔ relä
+
+| Meddelande | Riktning | Innehåll |
+|---|---|---|
+| `OperatorLogin` | klient → relä | klientcertifikat, signatur över utmaning, TOTP |
+| `HostList` | relä → klient | per host: ID, online, `last_seen`, `active_bucket`, version, systeminfo |
+| `PresenceChanged` | relä → klient | push när en host går online/offline |
+| `Connect` | klient → relä | host-ID, önskat sessionsslag (control / view / terminal) |
+
+## Klient ↔ host (inuti Noise, reläet ser bara krypterade ramar)
+
+Kanaler (multiplexade): `control`, `video`, `input`, `clipboard`, `files`, `chat`, `terminal`.
+
+| Meddelande | Kanal | Innehåll |
+|---|---|---|
+| `Auth` | control | PAKE-meddelanden (läge 1) |
+| `Approval` | control | väntar / godkänd (control eller view-only) / nekad / timeout |
+| `StreamConfig` | control | läge, fps, max bitrate, vald skärm |
+| `VideoFrame` | video | codec, nyckelbild ja/nej, data |
+| `Cursor` | video | position, form (vid ändring) |
+| `Stats` | control | RTT, förlust, faktisk fps, bitrate |
+| `Key`/`Mouse` | input | scankod, upp/ner, knappar, scroll |
+| `SystemInfo` | control | Windows-version, uptime, disk, väntande uppdateringar |
+| `Disconnect` | control | orsak (operatör / användare / timeout / fel) |
+
+Felkoder och exakta format beskrivs här när de implementeras.

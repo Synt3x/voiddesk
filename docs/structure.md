@@ -1,0 +1,25 @@
+# Struktur (planerad)
+
+Ett Cargo-workspace. Allt delat i `proto` så att klient, relä och host alltid talar samma version.
+
+```
+voiddesk/
+  Cargo.toml              # workspace
+  crates/
+    proto/                # meddelandetyper, ramning, Noise/PAKE-hjälp
+    relay/                # reläservern (Linux, Docker)
+    host/                 # Windows-tjänst + agent (+ installer)
+    client/               # operatörsprogrammet
+    admin/                # voiddesk-admin: rotnyckel, signering, uppladdning
+  deploy/
+    Dockerfile            # bygger relay i flera steg, liten slutbild
+    docker-compose.yml    # relay + caddy, volymer för data och releaser
+    Caddyfile             # TLS (Let's Encrypt) och proxy till relay
+  docs/                   # se README
+  .env.example            # alla miljövariabler för reläet, utan värden
+```
+
+Varför så här:
+- **`proto` separat**: en ändring i protokollet syns direkt som kompileringsfel i alla delar.
+- **`admin` separat**: rotnyckeln ska aldrig hamna i reläets kod eller Docker-bild.
+- **`deploy/`**: allt som behövs för att köra reläet på en server på ett ställe.

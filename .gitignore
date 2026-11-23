@@ -1,0 +1,8 @@
+/target
+**/*.rs.bk
+.env
+*.key
+*.pem
+/secrets/
+.vscode/
+.idea/
