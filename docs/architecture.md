@@ -96,6 +96,6 @@ Se även [security.md](security.md).
 ## Bildström
 
 - Optimize for: **Auto** (standard, anpassar bitrate och upplösning efter mätt RTT och förlust), **Speed**, **Balanced**, **Quality**. Frame rate: **15 / 30 / 60 / Auto** (Auto som standard). Valen sparas per dator.
-- Sessionsfönstret är mörkt och skärmen fyller hela ytan. En statuspill (Mbit/s | ms | fps | läge) fälls ut till en panel med hastighetsgraf, codec och valen ovan. "End session" avslutar direkt utan bekräftelse.
+- Alla fönster (klient, host, session) använder samma mörka tema. I sessionen fyller skärmen hela ytan. Ljudknappen öppnar "Remote audio" (mute/unmute, volym 0–100 %, standard 70 %, bara lokal uppspelning, sparas per dator). En statuspill (Mbit/s | ms | fps | läge) fälls ut till en panel med hastighetsgraf, codec och valen ovan. "End session" avslutar direkt utan bekräftelse.
 - Bara ändrade delar av skärmen kodas när bilden står still. Muspekaren skickas separat (form + position) så att den alltid är responsiv.
 - Transport: QUIC (crate `quinn`) där det går, med reserv till WebSocket över TLS (TCP) när UDP blockeras. Se öppna frågor i roadmap.

@@ -112,9 +112,37 @@ a{color:#FFC21A}a:hover{color:#FFFFFF}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
         Monitor 1
       </button>
-      <button class="tb ico" aria-label="Mute remote audio" title="Remote audio">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-      </button>
+      <div style="position: relative;">
+        <button class="tb ico" aria-label="Remote audio" title="Remote audio" aria-expanded="{{ audioExpanded }}" aria-controls="audio-panel" onClick="{{ toggleAudio }}" style="{{ audioBtnStyle }}">
+          <sc-if value="{{ notMuted }}" hint-placeholder-val="{{ true }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          </sc-if>
+          <sc-if value="{{ muted }}" hint-placeholder-val="{{ false }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+          </sc-if>
+        </button>
+        <sc-if value="{{ audioOpen }}" hint-placeholder-val="{{ true }}">
+          <div id="audio-panel" style="position: absolute; right: 0; top: 48px; width: 280px; box-sizing: border-box; background: #221E4A; border: 1px solid #38336B; border-radius: 14px; padding: 14px 16px 16px; box-shadow: 0 16px 40px rgba(0,0,0,.35);">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span class="lbl" style="margin: 0;">Remote audio</span>
+              <span class="mono" style="font-size: 13px; font-weight: 600; color: #FFC21A;">{{ volLabel }}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; margin-top: 12px;">
+              <button aria-label="{{ muteLabel }}" aria-pressed="{{ mutedAttr }}" onClick="{{ toggleMute }}" style="width: 40px; height: 40px; border: 0; border-radius: 10px; background: #16133A; color: #FFFFFF; cursor: pointer; display: grid; place-items: center; flex-shrink: 0;">
+                <sc-if value="{{ notMuted }}" hint-placeholder-val="{{ true }}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+                </sc-if>
+                <sc-if value="{{ muted }}" hint-placeholder-val="{{ false }}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8DBE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+                </sc-if>
+              </button>
+              <label for="vol" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Volume</label>
+              <input id="vol" type="range" min="0" max="100" step="5" value="{{ volume }}" onChange="{{ setVolume }}" style="flex-grow: 1; accent-color: #FFC21A; height: 40px; margin: 0; cursor: pointer;">
+            </div>
+            <div style="margin-top: 8px; font-size: 12px; color: #B7B3D6;">Only changes what you hear. Saved for STUDIO-PC.</div>
+          </div>
+        </sc-if>
+      </div>
       <button class="tb ico" aria-label="Send files" title="Send files">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
       </button>
@@ -165,16 +193,31 @@ a{color:#FFC21A}a:hover{color:#FFFFFF}
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"panelOpen":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":860}}'>
+<script type="text/x-dc" data-dc-script data-props='{"panelOpen":{"editor":"boolean","default":false},"audioOpen":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":860}}'>
 class Component extends DCLogic {
 renderVals() {
 const s = this.state || {};
-const open = s.open ?? (this.props.panelOpen ?? true);
+const open = s.open ?? (this.props.panelOpen ?? false);
+const audioOpen = s.audioOpen ?? (this.props.audioOpen ?? true);
+const muted = !!s.muted;
+const volume = s.volume ?? 70;
 return {
+audioOpen: audioOpen,
+audioExpanded: audioOpen ? 'true' : 'false',
+audioBtnStyle: audioOpen ? 'background: #38336B;' : '',
+toggleAudio: () => this.setState({ audioOpen: !audioOpen, open: false }),
+muted: muted,
+notMuted: !muted,
+mutedAttr: muted ? 'true' : 'false',
+muteLabel: muted ? 'Unmute' : 'Mute',
+toggleMute: () => this.setState({ muted: !muted }),
+volume: volume,
+volLabel: muted ? 'Muted' : volume + '%',
+setVolume: (e) => this.setState({ volume: Number(e.target.value), muted: false }),
 open: open,
 expandedAttr: open ? 'true' : 'false',
 chevronStyle: open ? 'transform: rotate(180deg)' : '',
-toggle: () => this.setState({ open: !open })
+toggle: () => this.setState({ open: !open, audioOpen: false })
 };
 }
 }

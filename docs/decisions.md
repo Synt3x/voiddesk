@@ -2,12 +2,20 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Mörkt tema överallt + ljud-popover i sessionen
+- **Område:** GUI
+- **Beslut:**
+  - Host och klient får samma mörka utseende som sessionen. Bakgrund `#16133A`, kort `#221E4A`, kanter `#38336B`, avdelare och knappar `#2C2858`, text `#FFFFFF`, dämpad text `#B7B3D6`. Accent och aktiv flik är gul `#FFC21A`, primärknappen är fortfarande `#3B4CFF` med vit text. Taggar har mörka toner (se [mockup2/README.md](../mockup2/README.md)). Hostens ID visas i gult, och Undo-toasten är inverterad.
+  - Ljudknappen i sessionen öppnar popovern "Remote audio" med mute/unmute och en volymreglage 0–100 % (steg 5, standard 70 %). Ikonen blir en överstruken högtalare när ljudet är av, och att dra i reglaget slår på ljudet. Inställningen påverkar bara uppspelningen i klienten, inte hostens volym, och sparas per dator. Bara en utfälld meny (ljud eller anslutning) är öppen åt gången.
+- **Ersätter:** punkt 3 i "Product check: ny design" (ljus klient och host) och de ljusa färgerna i "Ny design: platt och färgstark". Layout och typsnitt är oförändrade.
+- **Nivå:** TEST
+
 ## 2026-11-23 – Product check: ny design
 - **Område:** GUI / host / säkerhet
 - **Beslut** (Robins svar, förmedlade från designsessionen):
   1. Den platta designen ersätter Glow överallt.
   2. Hostens Home: nyckellistan går att fälla ihop ("Unattended access: 2 keys ›"). Det valdes framför att flytta den till Settings eller göra fönstret större.
-  3. Sessionsfönstret är mörkt, klient och host är ljusa.
+  3. Sessionsfönstret är mörkt, klient och host är ljusa. *(Ersatt: allt är mörkt, se "Mörkt tema överallt".)*
   4. Chatten tas bort helt, på både klient och host.
   5. "Ask before control" tas bort. Åtkomsten bestäms bara per klient.
   6. Att lägga till eller ta bort en nyckel kräver admin på hosten och kan inte göras under en session.
