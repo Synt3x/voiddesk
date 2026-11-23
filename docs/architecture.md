@@ -23,14 +23,16 @@ Både klient och host ansluter **utåt** till reläet på dess IP/värdnamn och 
 
 ### Host (`crates/host`)
 - **Tjänst** (SYSTEM): håller anslutningen till reläet, hanterar uppdateringar och inställningar, startar agenten.
-- **Agent** (i användarens session, startas av tjänsten): skärmfångst, input, notisbanner, godkännanderuta, fältikon, chatt.
+- **Agent** (i användarens session, startas av tjänsten): skärmfångst, input, systemljud (WASAPI loopback, Opus), notisbanner, godkännanderuta, fältikon. Ingen chatt.
 - Vid låsskärm/UAC flyttar tjänsten agenten till den säkra skrivbordsytan (Winlogon) så att fjärrstyrningen fungerar även där.
 - Skärmfångst: DXGI Desktop Duplication. Kodning: H.264 via Media Foundation (hårdvara), med mjukvarureserv.
 - Input: `SendInput`. Ctrl+Alt+Del: `SendSAS` från tjänsten.
 - Inställningar i `%ProgramData%\VoidDesk\` med rättigheter så att bara administratörer kan ändra dem.
 
 ### Klient (`crates/client`)
-- Skrivbordsprogram för Robin. Adressbok, grupper, online-status, sessioner.
+- Skrivbordsprogram för Robin. Flikar: **Computers / Relay log / Settings** (Relay log får en badge när något väntar på Accept). Ingen Files-flik: filer skickas bara via Send files i sessionen.
+- Datorlistan: favoriter fästa överst. Under namnet visas en grå rad med "Active 2 min ago · anteckning". Offline-datorer är nedtonade och visar "Last online …". ⋯-menyn per rad innehåller redigera anteckning, favorit och "Remove from list" (med Undo i 10 s).
+- Anteckningar, favoriter, borttagna rader och sessionsinställningar per dator (fps, optimize, monitor) sparas lokalt och krypterat i klienten, aldrig på reläet.
 - Avkodar video med hårdvaran, fångar systemtangenter (Win, Alt+Tab) när fönstret har fokus. Höger Ctrl släpper fångsten.
 - GUI-ramverk: **ej beslutat** (se roadmap, öppna frågor).
 
@@ -63,22 +65,23 @@ Hosten håller en lista över klienter (identifierade av sin nyckel) med status:
 | Trusted · Direct | Signerad klient, inget godkännande |
 | Blocked | Nekas direkt, ingen ruta visas |
 
-Varje klient har ett eget **klient-ID**. Hosten hanterar klienter på två ställen:
-- **Home**: ID, engångslösenord och senaste session. Ingen historiklista på hosten. Förfrågningar visas som en egen ruta (Add / Not now / Block), och den fullständiga historiken finns i Robins Relay log.
-- **Settings › Clients**: lista med åtkomstnivå per klient, och "lägg till med klient-ID".
+Varje klient har ett eget **klient-ID**. Hosten hanterar klienter så här:
+- **Home**: ID (på en rad, kopiera) och engångslösenord (kopiera, förnya). Under dem "Unattended access: N keys ›", som fälls ut till listan över tillagda klienter: enhetsnamn, fingeravtryck, läge (Direct / Approve login / Blocked) och ta bort. Ingen global "Ask before control", och ingen historiklista.
+- **Lägga till**: med klient-ID + kodjämförelse (inte genom att klistra in ett fingeravtryck), eller via klientens "Ask to be added".
+- **Ta bort**: gäller direkt, avslutar en pågående session från den klienten och visar Undo i 10 s. Ingen bekräftelse.
 
 En klient kan skicka **Ask to be added** när ingen session pågår. Användaren väljer Add (med Approve login eller Direct), Not now eller Block.
 
 | Åtgärd | Vem får |
 |---|---|
 | Block, Deny, Disconnect, Not now | Alla användare på datorn |
-| Add, Unblock, ändra åtkomstnivå | Admin, och bara när ingen session pågår |
-| Fjärrterminal på/av, reläadress, autostart | Admin, och bara när ingen session pågår |
+| Lägga till/ta bort nyckel, Unblock, ändra läge | Admin, och bara när ingen session pågår |
+| Fjärrterminal på/av, systemljud på/av, reläadress, autostart | Admin, och bara när ingen session pågår |
 
 Gäller alltid:
 - Bara engångslösenord. Ett nytt skapas efter varje session och efter 3 fel.
 - Banner med namn, tid och **Disconnect** så länge en session pågår. Ram runt skärmen.
-- Godkännanderutan nekar automatiskt efter 30 s och har länken "Block this client".
+- Godkännanderutan: "See my screen" är alltid med (Required). Valbara: styra mus och tangentbord, skicka och ta emot filer, höra systemljud (av som standard, och bara om systemljud är påslaget i hostens inställningar). Decline / Accept utan förvald knapp och med 1 s fördröjning. Nekas automatiskt efter 30 s, och har länken "Block this client".
 - Det går aldrig att ändra hostens åtkomst från klienten.
 - Fjärrterminal (PowerShell) är av tills admin slår på den.
 
@@ -92,6 +95,7 @@ Se även [security.md](security.md).
 
 ## Bildström
 
-- Lägen: **Auto** (anpassar bitrate/upplösning efter mätt RTT och förlust), **Speed**, **Balanced**, **Quality**. 30 eller 60 fps.
+- Optimize for: **Auto** (standard, anpassar bitrate och upplösning efter mätt RTT och förlust), **Speed**, **Balanced**, **Quality**. Frame rate: **15 / 30 / 60 / Auto** (Auto som standard). Valen sparas per dator.
+- Sessionsfönstret är mörkt och skärmen fyller hela ytan. En statuspill (Mbit/s | ms | fps | läge) fälls ut till en panel med hastighetsgraf, codec och valen ovan. "End session" avslutar direkt utan bekräftelse.
 - Bara ändrade delar av skärmen kodas när bilden står still. Muspekaren skickas separat (form + position) så att den alltid är responsiv.
 - Transport: QUIC (crate `quinn`) där det går, med reserv till WebSocket över TLS (TCP) när UDP blockeras. Se öppna frågor i roadmap.

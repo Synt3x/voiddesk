@@ -31,16 +31,17 @@ Delade typer ligger i `crates/proto`. Serialisering: `postcard` (kompakt, serde)
 
 ## Klient ↔ host (inuti Noise, reläet ser bara krypterade ramar)
 
-Kanaler (multiplexade): `control`, `video`, `input`, `clipboard`, `files`, `chat`, `terminal`.
+Kanaler (multiplexade): `control`, `video`, `audio`, `input`, `clipboard`, `files`, `terminal`. Ingen chatt.
 
 | Meddelande | Kanal | Innehåll |
 |---|---|---|
 | `Auth` | control | PAKE-meddelanden (när klienten inte är betrodd) |
-| `Approval` | control | väntar / godkänd (control eller view-only) / nekad / timeout |
-| `StreamConfig` | control | läge, fps, max bitrate, vald skärm |
+| `Approval` | control | väntar / godkänd med behörigheter (skärm alltid, mus+tangentbord, filer, systemljud) / nekad / timeout (30 s) |
+| `StreamConfig` | control | optimize (auto/speed/balanced/quality), fps (15/30/60/auto), max bitrate, vald skärm, ljud på/av |
 | `VideoFrame` | video | codec, nyckelbild ja/nej, data |
 | `Cursor` | video | position, form (vid ändring) |
-| `Stats` | control | RTT, förlust, faktisk fps, bitrate |
+| `Stats` | control | RTT, förlust, faktisk fps, bitrate, codec |
+| `AudioFrame` | audio | Opus-ram (bara om användaren kryssat i "hear system audio") |
 | `Key`/`Mouse` | input | scankod, upp/ner, knappar, scroll |
 | `SystemInfo` | control | Windows-version, uptime, disk, väntande uppdateringar |
 | `Disconnect` | control | orsak (operatör / användare / timeout / fel) |

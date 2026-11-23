@@ -2,6 +2,34 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – Product check: ny design
+- **Område:** GUI / host / säkerhet
+- **Beslut** (Robins svar, förmedlade från designsessionen):
+  1. Den platta designen ersätter Glow överallt.
+  2. Hostens Home: nyckellistan går att fälla ihop ("Unattended access: 2 keys ›"). Det valdes framför att flytta den till Settings eller göra fönstret större.
+  3. Sessionsfönstret är mörkt, klient och host är ljusa.
+  4. Chatten tas bort helt, på både klient och host.
+  5. "Ask before control" tas bort. Åtkomsten bestäms bara per klient.
+  6. Att lägga till eller ta bort en nyckel kräver admin på hosten och kan inte göras under en session.
+  7. Nycklar läggs till med klient-ID + kodjämförelse, inte genom att klistra in ett fingeravtryck.
+  8. Läget väljs per nyckel: Direct / Approve login / Blocked.
+  9. Att ta bort en nyckel gäller direkt och avslutar en pågående session från den klienten. Undo visas i 10 s, ingen bekräftelse.
+  10. Systemljud blir en inställning på hosten (av som standard) plus en kryssruta i förfrågan (urkryssad som standard, av integritetsskäl).
+  11. En inkommande förfrågan nekas automatiskt efter 30 s.
+  12. End session avslutar utan bekräftelse.
+  13. Frame rate 15 / 30 / 60 / Auto, Auto som standard.
+  14. Optimize for: Auto / Speed / Balanced / Quality, Auto som standard.
+  15. Sessionsinställningar (fps, optimize, monitor) sparas per dator, lokalt i klienten.
+  16. Codec visas bara i den utfällda statuspanelen.
+  17. Datorlistan: en grå rad under namnet med "Active 2 min ago · anteckning". Anteckningen redigeras via ⋯-menyn på raden.
+  18. Relay log är en egen flik (Computers / Relay log / Settings), med badge när något väntar på Accept.
+  19. Files-fliken tas bort. Filer skickas bara via Send files i sessionen.
+  20. Offline-datorer är nedtonade med "Last online …". Nytt: favoriter fästa överst, och "Remove from list" i ⋯-menyn (med Undo). Ingen Wake-on-LAN och ingen "notify when online".
+- **Varför:** Product check av den nya designen med Robin.
+- **Ersätter:** hostens Settings › Clients som enda plats för klienter (nu på Home, hopfällbart), kvalitetslägena 30/60 fps, och chatten i sessionen.
+- **Kvar att göra:** mockupen i `mockup/` visar ännu inte punkterna 2, 5, 8, 9, 10, 17–20. Den uppdateras av designsessionen eller på begäran.
+- **Nivå:** TEST
+
 ## 2026-11-23 – Ny design: platt och färgstark (ersätter "Glow överallt")
 - **Område:** GUI / funktioner
 - **Beslut:** Designen i [mockup/](../mockup/README.md) (live: https://claude.ai/artifact/PfRQouhgVvcopCeQ4baJgi) är referensen.

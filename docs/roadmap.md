@@ -20,7 +20,8 @@ Valda tillägg:
 - [ ] Flera skärmar
 - [ ] Omstart + automatisk återanslutning (även till inloggningsskärmen)
 - [ ] Sessionslogg (ingen chatt)
-- [ ] Systemljud (om det inte försenar MVP)
+- [ ] Favoriter, "Remove from list" med Undo, sessionsinställningar per dator
+- [ ] Systemljud som inställning (av som standard)
 - [ ] Systeminfo i listan (Windows-version, disk, uptime, väntande uppdateringar)
 - [ ] Endast titta (view-only)
 - [ ] Fjärrterminal (PowerShell utan skärmbild), av tills admin slår på den
