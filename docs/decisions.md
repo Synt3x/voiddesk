@@ -2,6 +2,12 @@
 
 Nyast först. En post per beslut.
 
+## 2026-11-23 – README på engelska med skärmdumpar
+- **Område:** Dokumentation
+- **Beslut:** README börjar på engelska (repot är publikt) med en kort beskrivning, "Vibe-coded with Claude", status och skärmdumpar från mockupen (`docs/screenshots/`, renderade i 2x). Därefter kommer funktionslistan, kom igång och licensen. Den svenska dokumentationslistan ligger längre ner. Skärmdumparna innehåller bara påhittade exempeldata.
+- **Också:** buggfix i mockupen. Den aktiva flikens text syntes inte efter det mörka temat, och är nu vit.
+- **Nivå:** TEST
+
 ## 2026-11-23 – mockup2 heter nu mockup/
 - **Område:** Dokumentation
 - **Beslut:** Den första platta designen (gamla `mockup/`) är borttagen, och `mockup2/` har bytt namn till `mockup/`. Länkar i README och docs pekar på `mockup/`. Äldre poster i loggen nämner fortfarande mockup2, och de syftar på det som nu är `mockup/`. Live-canvasen är oförändrad: https://claude.ai/artifact/E8ngTgoh824rFv6qdgRiVH
