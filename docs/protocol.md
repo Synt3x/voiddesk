@@ -1,6 +1,6 @@
 # Protokoll (utkast)
 
-Delade typer ligger i `crates/proto`. Serialisering: `postcard` (kompakt, serde). Allt versioneras med ett `proto_version`-fält i handskakningen.
+Delade typer ligger i `crates/proto` (`relay.rs`, `session.rs`, `frame.rs`, `ids.rs`). Ramning: 4 byte längd (big-endian) + postcard, max 4 KB före inloggning och 4 MB efter. Serialisering: `postcard` (kompakt, serde). Allt versioneras med ett `proto_version`-fält i handskakningen.
 
 ## Host ↔ relä (kontrollkanal)
 

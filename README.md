@@ -8,7 +8,7 @@ Egen fjärrstyrning för Windows-datorer, skriven i Rust.
 
 All trafik mellan klient och host är **end-to-end-krypterad**. Reläet ser aldrig skärmbild, tangenttryck eller lösenord.
 
-> Status: **planering**. Ingen kod ännu. Se [docs/roadmap.md](docs/roadmap.md).
+> Status: **under bygge**. Klart: `crates/proto` (meddelandetyper och ramning). Nästa: reläet. Se [docs/roadmap.md](docs/roadmap.md).
 
 ## Dokumentation
 
@@ -26,10 +26,8 @@ Design: se [mockup2/](mockup2/README.md) (live: https://claude.ai/artifact/E8ngT
 
 ## Kom igång
 
-Kommer när första koden finns. Planerat:
-
 ```sh
-cargo build --workspace            # bygg allt
+cargo test --workspace             # bygg och testa allt
 docker compose -f deploy/docker-compose.yml up -d   # kör reläet
 ```
 
