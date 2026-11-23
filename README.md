@@ -24,7 +24,7 @@ All trafik mellan klient och host är **end-to-end-krypterad**. Reläet ser aldr
 | [docs/operations.md](docs/operations.md) | Drift av reläet, releaser, backup, loggar |
 | [docs/roadmap.md](docs/roadmap.md) | MVP, senare funktioner, öppna frågor, risker |
 
-Design: se [mockup2/](mockup2/README.md) (live: https://claude.ai/artifact/E8ngTgoh824rFv6qdgRiVH). Historik: [mockup/](mockup/README.md) (första platta designen) och äldre förslag på https://claude.ai/artifact/VrDW8RdwZjmfXGuQVy1yGW
+Design: se [mockup/](mockup/README.md) (live: https://claude.ai/artifact/E8ngTgoh824rFv6qdgRiVH).
 
 ## Kom igång
 
@@ -39,4 +39,4 @@ GPL-3.0 (bara version 3), se [LICENSE](LICENSE). Källkod: https://github.com/Sy
 
 ## Språk
 
-Gränssnittet är på **engelska** och följer designen i mockup2/. Dokumentationen är på svenska.
+Gränssnittet är på **engelska** och följer designen i mockup/. Dokumentationen är på svenska.

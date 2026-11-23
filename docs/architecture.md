@@ -34,7 +34,7 @@ Både klient och host ansluter **utåt** till reläet på dess IP/värdnamn och 
 - Datorlistan: favoriter fästa överst. Under namnet visas en grå rad med "Active 2 min ago · anteckning". Offline-datorer är nedtonade och visar "Last online …". ⋯-menyn per rad innehåller redigera anteckning, favorit och "Remove from list" (med Undo i 10 s).
 - Anteckningar, favoriter, borttagna rader och sessionsinställningar per dator (fps, optimize, monitor) sparas lokalt och krypterat i klienten, aldrig på reläet.
 - Avkodar video med hårdvaran, fångar systemtangenter (Win, Alt+Tab) när fönstret har fokus. Höger Ctrl släpper fångsten.
-- GUI: **Tauri** (samma för host och klient). Gränssnittet är HTML/CSS enligt mockup2 (mörkt tema). Video visas i sessionsfönstret via canvas + WebCodecs.
+- GUI: **Tauri** (samma för host och klient). Gränssnittet är HTML/CSS enligt mockup/ (mörkt tema). Video visas i sessionsfönstret via canvas + WebCodecs.
 
 ### Admin-verktyg (`crates/admin`)
 `voiddesk-admin` körs på Robins dator med rotnyckeln:
@@ -104,7 +104,7 @@ Fel kod: kortet visar "Wrong code, N tries left". Efter 3 fel visar hosten en ny
 **Reject** tar bort den väntande hosten. Undo visas i 10 s, och `RejectHost` skickas först när tiden gått ut.
 Den väntande hosten syns också i Relay log, men där behöver man inte göra något.
 
-Mockup2 visar ännu inte kortet eller installerns skärmar.
+Mockupen visar ännu inte kortet eller installerns skärmar.
 
 ## Kryptering
 
