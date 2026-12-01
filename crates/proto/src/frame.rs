@@ -2,6 +2,25 @@
 //!
 //! Limits are enforced before any payload is buffered, so a peer cannot make
 //! the receiver allocate more than `max + 4` bytes per connection.
+//!
+//! # Session traffic inside Noise
+//!
+//! A Noise transport message holds at most [`NOISE_MAX_MSG`] bytes, including
+//! the [`NOISE_TAG_LEN`]-byte authentication tag. Session messages
+//! ([`crate::session::SessionMsg`]) can be up to [`MAX_FRAME`], so Noise is used
+//! as a byte-stream cipher with framing on top:
+//!
+//! 1. The sender encodes each `SessionMsg` with [`encode`] (limit [`MAX_FRAME`])
+//!    and appends it to an outgoing byte stream.
+//! 2. The stream is cut with [`noise_chunks`] into pieces of at most
+//!    [`NOISE_MAX_PLAINTEXT`] bytes. Each piece is encrypted as one Noise
+//!    transport message. Chunk boundaries need not match frame boundaries.
+//! 3. The receiver decrypts each Noise message in order and pushes the
+//!    plaintext into a [`FrameDecoder`] (limit [`MAX_FRAME`]), then drains it
+//!    with [`FrameDecoder::next_frame`].
+//!
+//! Because every chunk is at most [`NOISE_MAX_PLAINTEXT`] (far below
+//! [`MAX_FRAME`]), this satisfies the decoder's caller contract.
 
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -14,6 +33,22 @@ pub const MAX_FRAME_PRE_AUTH: usize = 4 * 1024;
 pub const MAX_FRAME: usize = 4 * 1024 * 1024;
 
 const HEADER: usize = 4;
+
+/// Largest Noise transport message, ciphertext including the tag (Noise spec).
+pub const NOISE_MAX_MSG: usize = 65_535;
+
+/// Authentication tag added to every Noise transport message (ChaChaPoly/AESGCM).
+pub const NOISE_TAG_LEN: usize = 16;
+
+/// Largest plaintext that fits in one Noise transport message.
+pub const NOISE_MAX_PLAINTEXT: usize = NOISE_MAX_MSG - NOISE_TAG_LEN;
+
+/// Splits an outgoing session byte stream into pieces of at most
+/// [`NOISE_MAX_PLAINTEXT`] bytes; encrypt each piece as one Noise message.
+/// An empty stream yields no pieces.
+pub fn noise_chunks(stream: &[u8]) -> impl Iterator<Item = &[u8]> {
+    stream.chunks(NOISE_MAX_PLAINTEXT)
+}
 
 #[derive(Debug, thiserror::Error)]
 pub enum FrameError {
@@ -53,7 +88,10 @@ pub struct FrameDecoder {
 
 impl FrameDecoder {
     pub fn new(max: usize) -> Self {
-        Self { buf: Vec::new(), max }
+        Self {
+            buf: Vec::new(),
+            max,
+        }
     }
 
     /// Raise the limit, e.g. from [`MAX_FRAME_PRE_AUTH`] to [`MAX_FRAME`]
@@ -102,7 +140,11 @@ mod tests {
 
     #[test]
     fn roundtrip_byte_by_byte() {
-        let msgs = vec![ClientToRelay::Ping, ClientToRelay::ListHosts, ClientToRelay::Ping];
+        let msgs = vec![
+            ClientToRelay::Ping,
+            ClientToRelay::ListHosts,
+            ClientToRelay::Ping,
+        ];
         let mut stream = Vec::new();
         for m in &msgs {
             stream.extend(encode(m, MAX_FRAME).expect("encode"));
@@ -121,8 +163,12 @@ mod tests {
     #[test]
     fn rejects_oversized_header_before_buffering_payload() {
         let mut dec = FrameDecoder::new(MAX_FRAME_PRE_AUTH);
-        dec.push(&(1_000_000u32).to_be_bytes()).expect("push header");
-        assert!(matches!(dec.next_frame::<ClientToRelay>(), Err(FrameError::TooLarge { .. })));
+        dec.push(&(1_000_000u32).to_be_bytes())
+            .expect("push header");
+        assert!(matches!(
+            dec.next_frame::<ClientToRelay>(),
+            Err(FrameError::TooLarge { .. })
+        ));
     }
 
     #[test]
@@ -139,9 +185,56 @@ mod tests {
     }
 
     #[test]
+    fn large_session_msg_survives_noise_chunking() {
+        use crate::session::{Codec, SessionMsg, VideoFrame};
+        let msg = SessionMsg::Video(VideoFrame {
+            codec: Codec::H264,
+            keyframe: true,
+            monitor: 0,
+            timestamp_us: 7,
+            frag: 0,
+            frags: 1,
+            data: (0..1_000_000u32).map(|i| (i % 251) as u8).collect(),
+        });
+        let mut stream = encode(&msg, MAX_FRAME).expect("encode");
+        stream.extend(encode(&SessionMsg::Clipboard("hi".into()), MAX_FRAME).expect("encode"));
+
+        let chunks: Vec<&[u8]> = noise_chunks(&stream).collect();
+        assert!(chunks.len() > 1);
+        assert!(
+            chunks
+                .iter()
+                .all(|c| !c.is_empty() && c.len() <= NOISE_MAX_PLAINTEXT)
+        );
+        assert!(
+            chunks
+                .iter()
+                .all(|c| c.len() + NOISE_TAG_LEN <= NOISE_MAX_MSG)
+        );
+
+        let mut dec = FrameDecoder::new(MAX_FRAME);
+        let mut got = Vec::new();
+        for c in chunks {
+            dec.push(c).expect("push");
+            while let Some(m) = dec.next_frame::<SessionMsg>().expect("decode") {
+                got.push(m);
+            }
+        }
+        assert_eq!(got, vec![msg, SessionMsg::Clipboard("hi".into())]);
+    }
+
+    #[test]
+    fn empty_stream_has_no_chunks() {
+        assert_eq!(noise_chunks(&[]).count(), 0);
+    }
+
+    #[test]
     fn garbage_payload_is_an_error() {
         let mut dec = FrameDecoder::new(MAX_FRAME);
         dec.push(&[0, 0, 0, 2, 0xFF, 0xFF]).expect("push");
-        assert!(matches!(dec.next_frame::<ClientToRelay>(), Err(FrameError::Codec(_))));
+        assert!(matches!(
+            dec.next_frame::<ClientToRelay>(),
+            Err(FrameError::Codec(_))
+        ));
     }
 }

@@ -90,9 +90,133 @@ impl fmt::Display for Fingerprint {
     }
 }
 
+/// Error when a device name is empty, too long or contains characters that
+/// could make it look like another name.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum InvalidDeviceName {
+    #[error("a device name cannot be empty")]
+    Empty,
+    #[error("a device name has at most {max} characters", max = DeviceName::MAX_CHARS)]
+    TooLong,
+    #[error("a device name cannot contain control, invisible or text-direction characters")]
+    ForbiddenChar,
+}
+
+/// Name of a PC or client as shown in lists and requests, e.g. `MAMMA-LAPTOP`.
+///
+/// Names come from peers and are shown to people who make trust decisions,
+/// so they are validated on decode: 1 to [`Self::MAX_CHARS`] characters, no
+/// leading or trailing whitespace, and none of the control, zero-width or
+/// bidi characters that could disguise one name as another.
+/// On the wire it is a plain postcard string.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(try_from = "String", into = "String")]
+pub struct DeviceName(String);
+
+impl DeviceName {
+    pub const MAX_CHARS: usize = 64;
+
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+
+    fn forbidden(c: char) -> bool {
+        c.is_control()
+            || matches!(
+                c,
+                '\u{200B}'..='\u{200F}'     // zero-width, LRM, RLM
+                | '\u{202A}'..='\u{202E}'   // bidi embedding/override
+                | '\u{2060}'..='\u{2064}'   // word joiner, invisible operators
+                | '\u{2066}'..='\u{2069}'   // bidi isolates
+                | '\u{061C}'                // Arabic letter mark
+                | '\u{FEFF}'                // BOM / zero-width no-break space
+            )
+    }
+}
+
+impl TryFrom<String> for DeviceName {
+    type Error = InvalidDeviceName;
+
+    fn try_from(s: String) -> Result<Self, Self::Error> {
+        if s.trim().is_empty() {
+            return Err(InvalidDeviceName::Empty);
+        }
+        if s.chars().count() > Self::MAX_CHARS {
+            return Err(InvalidDeviceName::TooLong);
+        }
+        if s.trim() != s || s.chars().any(Self::forbidden) {
+            return Err(InvalidDeviceName::ForbiddenChar);
+        }
+        Ok(Self(s))
+    }
+}
+
+impl FromStr for DeviceName {
+    type Err = InvalidDeviceName;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Self::try_from(s.to_owned())
+    }
+}
+
+impl From<DeviceName> for String {
+    fn from(n: DeviceName) -> Self {
+        n.0
+    }
+}
+
+impl fmt::Display for DeviceName {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn device_name_accepts_normal_names() {
+        for ok in ["MAMMA-LAPTOP", "Pappas dator", "Köksdatorn", "PC 2"] {
+            assert!(ok.parse::<DeviceName>().is_ok(), "{ok}");
+        }
+    }
+
+    #[test]
+    fn device_name_rejects_spoofing_and_junk() {
+        assert_eq!("".parse::<DeviceName>(), Err(InvalidDeviceName::Empty));
+        assert_eq!("   ".parse::<DeviceName>(), Err(InvalidDeviceName::Empty));
+        assert_eq!(
+            " PC".parse::<DeviceName>(),
+            Err(InvalidDeviceName::ForbiddenChar)
+        );
+        assert_eq!(
+            "A".repeat(65).parse::<DeviceName>(),
+            Err(InvalidDeviceName::TooLong)
+        );
+        // Right-to-left override: "MAMMA-\u{202E}POTPAL" renders as MAMMA-LAPTOP.
+        assert_eq!(
+            "MAMMA-\u{202E}POTPAL".parse::<DeviceName>(),
+            Err(InvalidDeviceName::ForbiddenChar)
+        );
+        assert_eq!(
+            "PC\u{200B}".parse::<DeviceName>(),
+            Err(InvalidDeviceName::ForbiddenChar)
+        );
+        assert_eq!(
+            "PC\n2".parse::<DeviceName>(),
+            Err(InvalidDeviceName::ForbiddenChar)
+        );
+    }
+
+    #[test]
+    fn device_name_is_validated_when_decoded() {
+        let bad = postcard::to_allocvec("evil\u{202E}name").expect("encode");
+        assert!(postcard::from_bytes::<DeviceName>(&bad).is_err());
+        let good = postcard::to_allocvec("MAMMA-LAPTOP").expect("encode");
+        let name: DeviceName = postcard::from_bytes(&good).expect("decode");
+        assert_eq!(name.as_str(), "MAMMA-LAPTOP");
+    }
 
     #[test]
     fn id_formats_in_groups_of_three() {

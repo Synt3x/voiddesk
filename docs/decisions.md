@@ -2,6 +2,21 @@
 
 Nyast först. En post per beslut.
 
+## 2026-12-01 – Protokollgranskning: sessionstrafik, Noise-ramning och härdning av proto
+- **Område:** Protokoll / säkerhet / CI
+- **Källa:** Granskning av `crates/proto` ("är detta produktionsredo?"). Robin bad att det skulle fixas.
+- **Beslut:**
+  1. Sessionstrafik går över kontrollanslutningen: `SessionAccept`/`SessionDecline` från hosten, `SessionReady`/`SessionDeclined` till klienten, och `SessionData`/`SessionEnd`/`SessionEnded` åt båda håll. Varje `SessionData` är exakt ett Noise-meddelande (högst 65 535 byte). Klienten startar Noise. Se protocol.md, "Sessionsflöde".
+  2. Noise används som byteström: `SessionMsg` ramas med `frame::encode` och strömmen delas i bitar om högst 65 519 byte. `VideoFrame`-delning finns kvar bara för bilder över 4 MB, med högst 16 delar.
+  3. `requires_admin` är en uttömmande `match`, så ett nytt meddelande inte blir tillåtet för Helpers av misstag.
+  4. Variantordning i enums är fryst: nya varianter bara sist. Test för de meddelanden gamla hostar behöver.
+  5. `DeviceName` (validerat), `IpAddr` och `PublicKey` som egna typer i stället för `String`/`[u8; 32]`.
+  6. Reläet avrundar `LastActive` igen (`normalized()`), och litar inte på hosten.
+  7. `challenge_bytes` täcker relä-identiteten. `Revocations` och `RelayConfig` har nu definierat innehåll (`blobs.rs`).
+  8. CI (fmt, clippy, test, cargo-deny, gitleaks, fuzz), fuzzmål i `fuzz/` och basimagerna i Dockerfilen låsta till digest.
+- **Öppet:** release-manifestets format, meddelanden för `files` och `terminal`, och om `RelayConfig` ska ligga i `ServerHello` (förslaget i protocol.md).
+- **Nivå:** TEST
+
 ## 2026-11-23 – Svar på "vad saknas": reläadress, nycklar, avinstallation, testplan
 - **Område:** Säkerhet / drift / installation
 - **Källa:** Robins svar, vidarebefordrade av designsessionen.

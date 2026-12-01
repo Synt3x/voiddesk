@@ -7,7 +7,7 @@
 
 use serde::Serialize;
 
-use crate::ids::ClientId;
+use crate::ids::{ClientId, DeviceName, Fingerprint, HostId};
 use crate::relay::{ClientCert, Role};
 use crate::{PublicKey, UnixTime};
 
@@ -47,7 +47,7 @@ fn prefixed<T: Serialize>(prefix: &[u8], body: &T) -> Vec<u8> {
 struct CertBody<'a> {
     client_id: ClientId,
     client_key: &'a PublicKey,
-    device_name: &'a str,
+    device_name: &'a DeviceName,
     role: Role,
     not_after: UnixTime,
 }
@@ -69,13 +69,18 @@ impl ClientCert {
 }
 
 /// Bytes signed when Robin approves a new host after comparing its code.
-pub fn host_key_approval_bytes(host: crate::ids::HostId, host_key: &PublicKey) -> Vec<u8> {
+pub fn host_key_approval_bytes(host: HostId, host_key: &PublicKey) -> Vec<u8> {
     prefixed(HOST_KEY_APPROVAL, &(host, host_key))
 }
 
 /// Bytes a client or host signs to answer [`crate::relay::ServerHello`].
-pub fn challenge_bytes(challenge: &[u8; 32]) -> Vec<u8> {
-    prefixed(RELAY_CHALLENGE, challenge)
+///
+/// `relay_identity` is the fingerprint of the relay identity key that the TLS
+/// connection actually presented (the pinned key). Binding it in means a
+/// signature made for one relay cannot be forwarded to another relay by
+/// someone sitting in between.
+pub fn challenge_bytes(challenge: &[u8; 32], relay_identity: &Fingerprint) -> Vec<u8> {
+    prefixed(RELAY_CHALLENGE, &(challenge, relay_identity))
 }
 
 /// Bytes signed for a blob of the given kind.
@@ -93,8 +98,8 @@ mod tests {
     fn cert(role: Role) -> ClientCert {
         ClientCert {
             client_id: ClientId::new(731_004_556).expect("id"),
-            client_key: [7; 32],
-            device_name: "ROBIN-DESKTOP".into(),
+            client_key: PublicKey([7; 32]),
+            device_name: "ROBIN-DESKTOP".parse().expect("name"),
             role,
             not_after: 1_800_000_000,
             signature: Signature([0; 64]),
@@ -112,9 +117,48 @@ mod tests {
     }
 
     #[test]
+    fn challenge_is_bound_to_relay_identity() {
+        let c = [5u8; 32];
+        let a = challenge_bytes(&c, &Fingerprint([1; 32]));
+        let b = challenge_bytes(&c, &Fingerprint([2; 32]));
+        assert_ne!(a, b);
+        assert!(a.starts_with(RELAY_CHALLENGE));
+    }
+
+    #[test]
+    fn prefixes_are_prefix_free() {
+        // No prefix may be the start of another, or two different kinds
+        // could produce the same signed bytes.
+        let all: Vec<&[u8]> = vec![
+            CLIENT_CERT,
+            HOST_KEY_APPROVAL,
+            RELAY_CHALLENGE,
+            BlobKind::Revocations.prefix(),
+            BlobKind::RelayConfig.prefix(),
+            BlobKind::ReleaseManifest.prefix(),
+        ];
+        for (i, x) in all.iter().enumerate() {
+            for (j, y) in all.iter().enumerate() {
+                if i != j {
+                    assert!(
+                        !y.starts_with(x),
+                        "{} is a prefix of {}",
+                        String::from_utf8_lossy(x),
+                        String::from_utf8_lossy(y)
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
     fn blob_kinds_never_share_bytes() {
         let p = b"same payload";
-        let all = [BlobKind::Revocations, BlobKind::RelayConfig, BlobKind::ReleaseManifest];
+        let all = [
+            BlobKind::Revocations,
+            BlobKind::RelayConfig,
+            BlobKind::ReleaseManifest,
+        ];
         for x in all {
             for y in all {
                 if x != y {

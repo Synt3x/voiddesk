@@ -4,6 +4,7 @@
 
 Grund:
 - [x] `proto`: meddelanden, ramning, ID:n, signaturprefix, roller, fryst `ServerHello`
+- [x] `proto`: sessionsflöde via reläet, Noise-ramning, validerade enhetsnamn, blobbinnehåll (granskning 2026-12-01)
 - [ ] Relä i Docker: registrering, närvaro, operatörsinloggning (nyckel + TOTP), vidarebefordran
 - [ ] CI: `cargo fmt --check`, `clippy`, `test`, `cargo audit`/`deny` och secret scanning (gitleaks) på varje push
 - [ ] Release-CI på taggar: `VoidDesk-Host-Setup.exe` (Tauri/NSIS), `client.exe`, `relay.exe`, publik relä-image på ghcr, utkast till release (manifest signeras lokalt)

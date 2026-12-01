@@ -1,0 +1,32 @@
+[package]
+name = "voiddesk-proto-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-only"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+postcard = { version = "1", features = ["use-std"] }
+serde = "1"
+voiddesk-proto = { path = "../crates/proto" }
+
+# Standalone: not part of the main workspace (needs nightly + libFuzzer).
+[workspace]
+
+[[bin]]
+name = "frame_decoder"
+path = "fuzz_targets/frame_decoder.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "session_msg"
+path = "fuzz_targets/session_msg.rs"
+test = false
+doc = false
+bench = false
