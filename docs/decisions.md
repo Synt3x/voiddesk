@@ -2,6 +2,16 @@
 
 Nyast först. En post per beslut.
 
+## 2026-12-01 – Repot pushat, öppna frågor som GitHub-ärenden
+- **Område:** Drift / dokumentation
+- **Källa:** Robin bad om commit och push.
+- **Beslut:**
+  1. `main` pushas till `github.com/Synt3x/voiddesk` (publikt). CI körs från och med nu på varje push.
+  2. Varje öppen fråga i roadmap har ett GitHub-ärende. Diskussionen förs där, och beslutet skrivs in här. Nya: relä [#6](https://github.com/Synt3x/voiddesk/issues/6), relä-identitet vid första kontakt [#7](https://github.com/Synt3x/voiddesk/issues/7), release-manifest [#8](https://github.com/Synt3x/voiddesk/issues/8), filer/terminal [#9](https://github.com/Synt3x/voiddesk/issues/9), första CI-körningen [#10](https://github.com/Synt3x/voiddesk/issues/10), målgrupp familj eller kunder [#11](https://github.com/Synt3x/voiddesk/issues/11), transport [#12](https://github.com/Synt3x/voiddesk/issues/12), förlorad operatörs-CA [#13](https://github.com/Synt3x/voiddesk/issues/13).
+  3. Status i README: tidig utveckling, inte redo att användas. "Produktions- och kundredo" kräver relä, host, klient och UI, och för kunder dessutom signering, extern granskning och villkor ([#11](https://github.com/Synt3x/voiddesk/issues/11)).
+- **Ersätter:** "Remote läggs till och pushas först när Robin sagt ja" i roadmap.
+- **Nivå:** TEST
+
 ## 2026-12-01 – Protokollgranskning: sessionstrafik, Noise-ramning och härdning av proto
 - **Område:** Protokoll / säkerhet / CI
 - **Källa:** Granskning av `crates/proto` ("är detta produktionsredo?"). Robin bad att det skulle fixas.

@@ -1,10 +1,12 @@
 # VoidDesk
 
+[![CI](https://github.com/Synt3x/voiddesk/actions/workflows/ci.yml/badge.svg)](https://github.com/Synt3x/voiddesk/actions/workflows/ci.yml)
+
 Self-hosted remote desktop for Windows, written in Rust. A small relay runs in Docker on your own server. Everything between client and host is end-to-end encrypted, so the relay never sees your screen, keystrokes or passwords.
 
 > **Vibe-coded with Claude.** VoidDesk is written largely by AI (Claude, by Anthropic) under Robin's direction and review. It's a personal project for family and friends, not audited software. Use at your own risk. See [docs/security.md](docs/security.md) and report security issues privately ([SECURITY.md](SECURITY.md)).
 
-> **Status: early development.** Done so far: the shared protocol crate (`crates/proto`). Next: the relay. The screenshots show the design mockup, not the finished app.
+> **Status: early development, not ready for use.** Done so far: the shared protocol crate (`crates/proto`) with CI and fuzzing. Next: the relay ([#6](https://github.com/Synt3x/voiddesk/issues/6)). Open questions are tracked as [issues](https://github.com/Synt3x/voiddesk/issues). The screenshots show the design mockup, not the finished app.
 
 | Client | Live session |
 |---|---|

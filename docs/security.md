@@ -81,8 +81,8 @@ Se [deploy/docker-compose.yml](../deploy/docker-compose.yml):
 
 ### Kodkvalitet
 - `#![forbid(unsafe_code)]` i reläet.
-- `cargo audit` och `cargo deny` i CI. `Cargo.lock` checkas in.
-- Fuzzning av protokollparsern (`cargo fuzz`) innan första skarpa release.
+- `cargo deny` i CI (sårbarhetsdatabasen RustSec, licenser, källor; se `deny.toml`). `Cargo.lock` checkas in.
+- Fuzzning av protokollparsern (`cargo fuzz`, målen i `fuzz/`): körs en kort stund i CI på varje push. Före första skarpa release ska den köras betydligt längre.
 
 ## Hosten: åtgärder
 
